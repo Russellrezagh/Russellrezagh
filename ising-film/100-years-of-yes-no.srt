@@ -1,0 +1,196 @@
+1
+00:00:00,300 --> 00:00:02,700
+This is a magnet.
+
+2
+00:00:03,000 --> 00:00:05,300
+Heat it up enough…
+
+3
+00:00:05,600 --> 00:00:07,600
+…and it isn’t.
+
+4
+00:00:07,900 --> 00:00:10,800
+At one exact temperature,
+it simply stops.
+
+5
+00:00:15,600 --> 00:00:18,300
+Why? Picture a crowd
+of tiny magnets.
+
+6
+00:00:18,700 --> 00:00:21,400
+Each one can only say
+up, or down.
+
+7
+00:00:21,900 --> 00:00:24,600
+Each one likes to agree
+with its neighbours.
+
+8
+00:00:25,100 --> 00:00:27,500
+But heat makes them fidget.
+
+9
+00:00:27,900 --> 00:00:31,700
+Too much, and the whole
+agreement falls apart.
+
+10
+00:00:33,100 --> 00:00:36,800
+It’s called the Ising model.
+In a line, it was solved in 1925.
+
+11
+00:00:37,100 --> 00:00:40,300
+On a flat sheet, Lars Onsager
+solved it in 1944.
+
+12
+00:00:40,700 --> 00:00:43,300
+But we don’t live
+on a flat sheet.
+
+13
+00:00:43,900 --> 00:00:48,000
+82 years later, the cube
+had still not been solved.
+
+14
+00:00:48,700 --> 00:00:51,600
+In 1952, Lee and Yang
+found a strange clue.
+
+15
+00:00:51,900 --> 00:00:55,400
+Turn the crowd into one equation,
+and ask when it equals zero.
+
+16
+00:00:55,700 --> 00:00:58,500
+Every answer lands
+on a perfect circle.
+
+17
+00:00:58,800 --> 00:01:01,700
+As the crowd cools,
+they creep towards one point.
+
+18
+00:01:02,000 --> 00:01:05,500
+In an endless cube, touching it
+is how a magnet is born.
+
+19
+00:01:06,100 --> 00:01:09,300
+In December 2026, four physicists
+said they’d cracked the cube.
+
+20
+00:01:09,600 --> 00:01:12,200
+An AI supplied
+the main derivations.
+
+21
+00:01:12,600 --> 00:01:16,300
+Not with a neat formula, but an
+endless list of whole numbers.
+
+22
+00:01:16,700 --> 00:01:19,600
+For this film, we recounted
+the first three rows from scratch.
+
+23
+00:01:20,000 --> 00:01:22,800
+They match.
+
+24
+00:01:23,700 --> 00:01:26,300
+If it holds up,
+it’s a very big deal.
+
+25
+00:01:26,600 --> 00:01:30,500
+Near its critical point, water obeys
+the same numbers as the cube.
+
+26
+00:01:30,800 --> 00:01:33,600
+And the cube has a twin
+in particle physics.
+
+27
+00:01:33,900 --> 00:01:36,800
+Smooth things might just be
+counting, underneath.
+
+28
+00:01:37,300 --> 00:01:40,300
+But it’s brand new,
+and not yet peer reviewed.
+
+29
+00:01:40,700 --> 00:01:42,900
+One: do the numbers fit?
+
+30
+00:01:43,100 --> 00:01:46,600
+To one part in a million, going by
+the first 34 rows.
+
+31
+00:01:46,900 --> 00:01:49,100
+Two: did a computer
+check the proof?
+
+32
+00:01:49,300 --> 00:01:51,300
+The authors say yes.
+
+33
+00:01:51,600 --> 00:01:54,400
+Three: did they prove
+the right thing?
+
+34
+00:01:54,900 --> 00:01:56,900
+Because logic has a catch.
+
+35
+00:01:57,200 --> 00:01:59,500
+“All magnets are cupcakes.”
+
+36
+00:01:59,700 --> 00:02:01,700
+“This is a magnet.”
+
+37
+00:02:01,900 --> 00:02:04,300
+“So this is a cupcake.”
+
+38
+00:02:04,600 --> 00:02:07,600
+Perfectly logical.
+Completely wrong.
+
+39
+00:02:07,900 --> 00:02:12,200
+A computer can check every step.
+People must check the start.
+
+40
+00:02:12,900 --> 00:02:15,300
+So, has the cube been solved?
+
+41
+00:02:15,700 --> 00:02:18,700
+A hundred years
+of yes and no…
+
+42
+00:02:19,100 --> 00:02:22,500
+…now waiting on one more.
