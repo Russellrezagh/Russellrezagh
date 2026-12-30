@@ -43,7 +43,7 @@ const SCENES = [
     if (t > 6.7 && t < 9.9) { const [x, y] = cell(6, 5); for (const [dx, dy, i] of [[0,-1,0],[1,0,1],[0,1,2],[-1,0,3]]) { const a = 7.3 + i * .22; cue('paste', a, .6); if (t > a) Strip(x + dx * 24, y + dy * 24, x + dx * 24 + dx * 78 * clamp((t - a) * 5), y + dy * 24 + dy * 78 * clamp((t - a) * 5), 15, 'yellow', 's' + i); } inkAt('circ', ring(x, y, 128, 122), 10, 8.2, .6); }
   } },
 
-{ name: 'dimensions', dur: 15.6, cap: [[.3, 3.7, 'It’s called the Ising model.\nIn a line, it was solved in 1925.'], [4.3, 3.2, 'On a flat sheet, Lars Onsager\nsolved it in 1944.'], [7.9, 2.6, 'But we don’t live\non a flat sheet.'], [11.1, 4.1, '82 years later, the cube\nhad still not been solved.']],
+{ name: 'dimensions', dur: 15.6, holds: [[4.1, 1.35], [7.7, .85]], cap: [[.3, 3.7, 'It’s called the Ising model.\nIn a line, it was solved in 1925.'], [4.3, 3.2, 'On a flat sheet, Lars Onsager\nsolved it in 1944.'], [7.9, 2.6, 'But we don’t live\non a flat sheet.'], [11.1, 4.1, '82 years later, the cube\nhad still not been solved.']],
   draw(t) {
     stock('book');
     put(Paper('d1', 960, 292, 'yellow', 16), 540, 300, { at: .3, r: -1.2, how: 'left' }); put(Cutout('line', .82), 420, 318, { at: .8, r: -1 }); put(Fig('Fig. 2a   a line'), 214, 205, { at: .9, mute: 1, r: -1 });
@@ -54,7 +54,7 @@ const SCENES = [
       if (t > 11.4) { const y = Math.round(lerp(1944, 2026, out3((t - 11.4) / 1.7))); put(Printed(String(y - 1944), 760), 540, 690, { at: 11.4, sound: 'thud', boil: 0 }); put(Printed('years', 150, { font: SERIF, weight: 900 }), 540, 1110, { at: 12.3 }); put(Fig(`1944 – ${y}`), 540, 1240, { at: 12.3, mute: 1 }); for (let q = 0; q < 8; q++) cue('tick', 11.45 + q * q * .025 + q * .05, .5); } }
   } },
 
-{ name: 'circle', dur: 17.4, cap: [[.3, 2.9, 'In 1952, Lee and Yang\nfound a strange clue.'], [3.5, 3.5, 'Turn the crowd into one equation,\nand ask when it equals zero.'], [7.3, 2.8, 'Every answer lands\non a perfect circle.'], [10.4, 2.9, 'As the crowd cools,\nthey creep towards one point.'], [13.6, 3.5, 'In an endless cube, touching it\nis how a magnet is born.']],
+{ name: 'circle', dur: 17.4, holds: [[3.3, 1.55], [7.1, .7]], cap: [[.3, 2.9, 'In 1952, Lee and Yang\nfound a strange clue.'], [3.5, 3.5, 'Turn the crowd into one equation,\nand ask when it equals zero.'], [7.3, 2.8, 'Every answer lands\non a perfect circle.'], [10.4, 2.9, 'As the crowd cools,\nthey creep towards one point.'], [13.6, 3.5, 'In an endless cube, touching it\nis how a magnet is born.']],
   draw(t) {
     stock('grey'); const cx = 540, cy = 860, Ra = 372; put(Paper('gr', 980, 980, 'green', 14), cx, cy, { at: .3, r: -1.2, how: 'right', boil: 0 });
     inkAt('ax', [[cx - 455, cy], [cx + 455, cy]], 4, 1.1, .4); inkAt('ay', [[cx, cy - 455], [cx, cy + 455]], 4, 1.4, .4); inkAt('unit', ring(cx, cy, Ra, Ra, 90), 11, 1.7, 1); put(Fig('Fig. 3   27 magnets, 27 zeros, computed exactly'), 540, 322, { at: 1.2, mute: 1 });
@@ -65,7 +65,7 @@ const SCENES = [
     if (t > 3.4) { const w = words(['crowd', '=', '0'], 212, 118, 3.8, .45); }
   } },
 
-{ name: 'claim', dur: 17.6, cap: [[.3, 3.2, 'In December 2026, four physicists\nsaid they’d cracked the cube.'], [3.8, 2.6, 'An AI supplied\nthe main derivations.'], [6.8, 3.7, 'Not with a neat formula, but an\nendless list of whole numbers.'], [10.9, 2.9, 'For this film, we recounted\nthe first three rows by hand.'.replace('by hand', 'from scratch')], [14.2, 2.8, 'They match.']],
+{ name: 'claim', dur: 17.6, holds: [[3.7, 1.35], [14, .9]], cap: [[.3, 3.2, 'In December 2026, four physicists\nsaid they’d cracked the cube.'], [3.8, 2.6, 'An AI supplied\nthe main derivations.'], [6.8, 3.7, 'Not with a neat formula, but an\nendless list of whole numbers.'], [10.9, 2.9, 'For this film, we recounted\nthe first three rows by hand.'.replace('by hand', 'from scratch')], [14.2, 2.8, 'They match.']],
   draw(t) {
     stock('book'); const ex = { until: 6.6, exit: 'left' };
     if (t < 7.6) { put(Paper('np', 900, 1010, 'white', 22), 540, 760, { at: .3, r: -2.5, how: 'down', ...ex }); const tilt = (x, y) => [540 + (x - 540) * .999 + (y - 760) * .0436, 760 + (y - 760) * .999 - (x - 540) * .0436], pr = (s, x, y, at) => put(s, ...tilt(x, y), { at, r: -2.5, mute: 1, ...ex });
@@ -92,7 +92,7 @@ const SCENES = [
       for (let i = 0; i < 40; i++) { const at = 11.55 + i * .034, [x, y] = wave(i / 39); put(Clipping(String(NUM[i % 15]), 58, { bg: ['white', 'pink', 'yellow', 'blue'][i % 4], seed: 'w' + i % 4 }), x, y + (rng('w' + i)() - .5) * 26, { at, r: (rng('v' + i)() - .5) * 30, v: .35, boil: 0 }); } }   // …made of whole numbers
   } },
 
-{ name: 'homework', dur: 17.6, cap: [[.3, 3, 'But it’s brand new,\nand not yet peer reviewed.'], [3.7, 2.2, 'One: do the numbers fit?'], [6.1, 3.5, 'To one part in a million, going by\nthe first 34 rows.'], [9.9, 2.2, 'Two: did a computer\ncheck the proof?'], [12.3, 2, 'The authors say yes.'], [14.6, 2.8, 'Three: did they prove\nthe right thing?']],
+{ name: 'homework', dur: 17.6, holds: [[8.7, .6]], cap: [[.3, 3, 'But it’s brand new,\nand not yet peer reviewed.'], [3.7, 2.2, 'One: do the numbers fit?'], [6.1, 3.5, 'To one part in a million, going by\nthe first 34 rows.'], [9.9, 2.2, 'Two: did a computer\ncheck the proof?'], [12.3, 2, 'The authors say yes.'], [14.6, 2.8, 'Three: did they prove\nthe right thing?']],
   draw(t) {
     stock('book'); words(['Check', 'your', 'working'], 250, 116, .5, .3);
     const box = (y, at, k) => inkAt('bx' + k, [[92, y - 52], [196, y - 50], [194, y + 52], [94, y + 50], [92, y - 56]], 9, at, .35);
@@ -106,7 +106,7 @@ const SCENES = [
     box(1210, 14.5, 3); put(Printed('the question', 92, { font: SERIF, weight: 900 }), 506, 1202, { at: 14.6 }); if (t > 15.6) put(Hand('?', 230), 152, 1196, { at: 15.7, r: 9, sound: 'scratch' }); inkAt('und', [[258, 1268], [500, 1276], [742, 1264]], 9, 16, .4);
   } },
 
-{ name: 'syllogism', dur: 18, cap: [[.3, 2, 'Because logic has a catch.'], [2.6, 2.3, '“All magnets are cupcakes.”'], [5.1, 2, '“This is a magnet.”'], [7.3, 2.4, '“So this is a cupcake.”'], [10, 3, 'Perfectly logical.\nCompletely wrong.'], [13.3, 4.3, 'A computer can check every step.\nPeople must check the start.']],
+{ name: 'syllogism', dur: 18, cap: [[.3, 2, 'Because logic has a catch.'], [2.6, 2.3, '“All magnets are cupcakes.”'], [5.1, 2, '“This is a magnet.”'], [7.3, 2.4, '“So this is a cupcake.”'], [10.35, 2.75, 'Perfectly logical.\nCompletely wrong.'], [13.3, 4.3, 'A computer can check every step.\nPeople must check the start.']],
   draw(t) {
     stock('cream'); plate(540, 1120, 980, 470, .2, 'p8'); if (t < 6) put(Cutout('cupcake', .84), 540, 900, { at: .5, until: 4.9, exit: 'left', sound: 'thud' }); put(Cutout('magnet', .84), 540, 950, { at: 5.2, how: 'right', r: 0 });
     words(['All', 'magnets', 'are', 'cupcakes.'], 178, 92, 2.6, .28); words(['This', 'is', 'a', 'magnet.'], 302, 92, 5.5, .26, { bg: 'yellow' }); words(['So', 'this', 'is', 'a', 'cupcake.'], 426, 92, 7.3, .24, { bg: 'pink' });
@@ -115,7 +115,7 @@ const SCENES = [
     if (t > 13.3) { inkAt('st0', ring(540, 178, 508, 78, 70), 9, 14.9, .8); }
   } },
 
-{ name: 'close', dur: 17.6, cap: [[.3, 2.4, 'So, has the cube been solved?'], [3.1, 3, 'A hundred years\nof yes and no…'], [6.5, 3.4, '…now waiting on one more.']],
+{ name: 'close', dur: 17.6, cap: [[.3, 2.4, 'So, has the cube been solved?'], [3.1, 3, 'A hundred years\nof yes and no…'], [6.5, 3.4, '…and now we wait\nfor one more.']],
   draw(t) {
     stock('grey'); const f = Math.min(EV.cool.length - 1, Math.max(0, Math.floor((t - 2.2) * 9))), hole = (i, j) => i >= 4 && i <= 9 && j >= 3 && j <= 8; cue('shuffle', .2, 1.6); for (let q = 0; q < 4; q++) cue('fidget', 2.4 + q * 1.1, .8 - q * .17);
     g.save(); g.translate(46, 0); crowd(EV.cool[f].g, t < 3 ? .2 : -1, { skip: hole }); g.restore();
@@ -125,16 +125,18 @@ const SCENES = [
     const spr = k % 2 ? upTile(330) : dnTile(330); if (t > 1.7) { g.save(); g.translate(cx, cy); g.scale(1, flat ? .28 : 1); g.translate(-cx, -cy); put(spr, cx, cy, { r: k % 2 ? -2 : 2 }); g.restore(); }
     if (t > 10.3) { put(sprite('endc', W + 60, H + 60, x => x.drawImage(IMG.stock_cream, 0, 0, W + 60, H + 60), 2), 540, 960, { at: 10.3, how: 'down', boil: 0 });
       if (t > 10.8) { words(['Yes?'], 420, 210, 10.9, .3, { cx: 300, bg: 'pink' }); words(['No?'], 580, 210, 11.3, .3, { cx: 770, bg: 'blue' });
-        [['The claim', 860, 0], ['Li, Li, Qi and Sun, arXiv 2612.31314, 18 December 2026', 915, 1], ['Preprint. Not peer reviewed as of 30 December 2026.', 965, 1], ['Made for this film', 1075, 0], ['Simulation, zeros and integer recount: original calculations', 1130, 1], ['Comparison value: Ferrenberg, Xu and Landau, 2018', 1180, 1], ['Collage style inspired by Artful Being’s film on Boolean logic', 1290, 1]].forEach(([s, y, b], i) => put(Printed(s, b ? 36 : 54, b ? { font: ITAL, weight: 700, style: 'italic', track: '-.6px' } : { font: SERIF, weight: 900 }), 540, y, { at: 11.7 + i * .1, mute: 1 })); } }
+        [['The claim', 860, 0], ['Li, Li, Qi and Sun, arXiv 2612.31314, 18 December 2026', 915, 1], ['Preprint. Not peer reviewed as of 30 December 2026.', 965, 1], ['Made for this film', 1075, 0], ['Simulation, zeros and integer recount: original calculations', 1130, 1], ['Comparison value: Ferrenberg, Xu and Landau, 2018', 1180, 1], ['Narration: a synthetic voice (Piper, “Cori”)', 1230, 1], ['Collage style inspired by Artful Being’s film on Boolean logic', 1325, 1]].forEach(([s, y, b], i) => put(Printed(s, b ? 36 : 54, b ? { font: ITAL, weight: 700, style: 'italic', track: '-.6px' } : { font: SERIF, weight: 900 }), 540, y, { at: 11.7 + i * .1, mute: 1 })); } }
   } },
 ];
-let TOTAL = 0; for (const s of SCENES) { s.t0 = TOTAL; TOTAL += s.dur; }
+let TOTAL = 0; for (const s of SCENES) { s.holds ||= []; s.t0 = TOTAL; s.len = s.dur + s.holds.reduce((a, h) => a + h[1], 0); TOTAL += s.len; }
+const sceneTime = (s, u) => { for (const [h, e] of s.holds) { if (u <= h) break; u = Math.max(h, u - e); if (u === h) break; } return u; };   // film time -> scene time
+const spans = s => s.cap.map(([a, d, x]) => { HOLDS = s.holds; const b = later(a), e = s.holds.filter(([h]) => h > a && h <= a + d + .35).reduce((q, h) => q + h[1], 0); return [b, d + e, x]; });
 
 function renderAt(T) {                                     // one photographed frame
-  const i = Math.max(0, SCENES.findLastIndex(s => T >= s.t0 - 1e-6)), s = SCENES[i], t = T - s.t0, k = frameOf(t, 0); g.setTransform(1, 0, 0, 1, 0, 0);
+  const i = Math.max(0, SCENES.findLastIndex(s => T >= s.t0 - 1e-6)), s = SCENES[i], u = T - s.t0, t = sceneTime(s, u), k = frameOf(t, 0); CLOCK = T; g.setTransform(1, 0, 0, 1, 0, 0);
   if (i > 0 && k < 5) {                                    // the next page is slid over the last one
     const p = SCENES[i-1]; NOW = p.dur - 1 / FPS; sceneStart = p.t0; p.draw(NOW); const q = 1 - out3((k + 1) / 5), dir = i % 2 ? 1 : -1; g.save(); g.translate(dir * q * W * 1.05, 0); g.rotate(dir * q * .06); g.shadowColor = 'rgba(30,20,10,.55)'; g.shadowBlur = 40; g.fillStyle = '#ddd'; g.fillRect(0, 0, W, H); g.shadowColor = 'transparent'; g.beginPath(); g.rect(0, 0, W, H); g.clip(); NOW = t; sceneStart = s.t0; s.draw(t); g.restore();
   } else { NOW = t; sceneStart = s.t0; s.draw(t); }
-  for (const [a, d, txt] of s.cap) if (t >= a && t < a + d) Caption(txt);
+  for (const [a, d, txt] of spans(s)) if (u >= a && u < a + d) Caption(txt);
 }
-function collectCues() { cues = []; for (const s of SCENES) { sceneStart = s.t0; if (s.t0) cues.push(['page', s.t0, 1]); for (let t = 0; t < s.dur; t += .25) { NOW = t; s.draw(t); } } const seen = new Set(), out = cues.filter(c => { const k = c[0] + c[1]; return seen.has(k) ? 0 : seen.add(k); }).sort((a, b) => a[1] - b[1]); cues = null; return { total: TOTAL, scenes: SCENES.map(s => [s.name, s.t0, s.dur]), cues: out, captions: SCENES.flatMap(s => s.cap.map(([a, d, x]) => [+(s.t0 + a).toFixed(2), d, x])) }; }
+function collectCues() { cues = []; for (const s of SCENES) { sceneStart = s.t0; HOLDS = s.holds; if (s.t0) cues.push(['page', s.t0, 1]); for (let t = 0; t < s.dur; t += .25) { NOW = t; s.draw(t); } } const seen = new Set(), out = cues.filter(c => { const k = c[0] + c[1]; return seen.has(k) ? 0 : seen.add(k); }).sort((a, b) => a[1] - b[1]); cues = null; return { total: TOTAL, scenes: SCENES.map(s => [s.name, s.t0, s.len, s.holds]), cues: out, captions: SCENES.flatMap(s => spans(s).map(([a, d, x]) => [+(s.t0 + a).toFixed(2), +d.toFixed(2), x])) }; }

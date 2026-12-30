@@ -54,8 +54,9 @@ function StampMark(txt, size = 64) {
 }
 
 // GESTURES -------------------------------------------------------------------------------------------------------------
-let NOW = 0;
-const cue = (kind, at, v = 1) => { if (cues) cues.push([kind, +(sceneStart + at).toFixed(3), v]); };
+let NOW = 0, CLOCK = 0, HOLDS = [];                         // NOW: scene time, which can hold for the narrator. CLOCK: film time, so paper keeps breathing
+const later = at => at + HOLDS.reduce((s, [h, e]) => s + (at > h ? e : 0), 0);
+const cue = (kind, at, v = 1) => { if (cues) cues.push([kind, +(sceneStart + later(at)).toFixed(3), v]); };
 function put(spr, x, y, o = {}) {                          // paste | slide a thing into place; it then breathes ("boils") slightly
   const at = o.at ?? -9, how = o.how || 'paste'; if (at > -9 && !o.mute) cue(o.sound || (how === 'paste' ? 'paste' : 'slide'), at, o.v || 1);
   const k = frameOf(NOW, at); if (k < 0 || (o.until != null && NOW >= o.until && !o.exit)) return;
@@ -65,11 +66,11 @@ function put(spr, x, y, o = {}) {                          // paste | slide a th
     else { const p = 1 - out3((k + 1) / 6), v = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[how]; dx = v[0] * p * 1250; dy = v[1] * p * 1700; r += p * 6; }
   }
   if (o.until != null && NOW >= o.until) { const q = (frameOf(NOW, o.until) + 1) / 5; if (q >= 1.3) return; const v = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[o.exit]; dx += v[0] * q * q * 1300; dy += v[1] * q * q * 1800; r += q * 7; }
-  if (o.boil !== 0) { const b = rng(`${x | 0},${y | 0},${spr.width},${Math.floor(NOW * 4)}`); dx += (b() - .5) * 1.5; dy += (b() - .5) * 1.5; r += (b() - .5) * .35; }
+  if (o.boil !== 0) { const b = rng(`${x | 0},${y | 0},${spr.width},${Math.floor(CLOCK * 4)}`); dx += (b() - .5) * 1.5; dy += (b() - .5) * 1.5; r += (b() - .5) * .35; }
   g.save(); g.translate(x + dx, y + dy); g.rotate(r * Math.PI / 180); g.scale(s, s); if (o.mul) g.globalCompositeOperation = 'multiply'; if (o.alpha != null) g.globalAlpha = o.alpha; g.drawImage(spr, -spr.width / 2, -spr.height / 2); g.restore();
 }
 function Ink(key, pts, width = 7, p = 1, color = COL.ink) { // a dry brush line, drawn up to fraction p
-  if (p <= 0) return; const r = rng(key + Math.floor(NOW * 4)), L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+  if (p <= 0) return; const r = rng(key + Math.floor(CLOCK * 4)), L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
   const tot = L.at(-1); let i = 1, wob = 0; g.fillStyle = color;
   for (let d = 0; d < tot * clamp(p); d += 2.6) { while (L[i] < d) i++; const u = (d - L[i-1]) / (L[i] - L[i-1] || 1); wob += (r() - .5) * .5; wob *= .93; if (r() < .045) continue;
     const q = width / 2 * (.86 + wob * .5 + r() * .2); g.beginPath(); g.ellipse(lerp(pts[i-1][0], pts[i][0], u) + (r()-.5), lerp(pts[i-1][1], pts[i][1], u) + (r()-.5), Math.max(.8, q), Math.max(.8, q * .85), 0, 0, 7); g.fill(); }

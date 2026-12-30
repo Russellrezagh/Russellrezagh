@@ -4,7 +4,7 @@ import sys, json, numpy as np
 from scipy.signal import butter, sosfilt
 from scipy.io import wavfile
 SR = 48000; C = json.load(open(sys.argv[1])); EV = json.load(open(sys.argv[2])); N = int((C['total']+.5)*SR); rng = np.random.default_rng(5)
-fx, mus = np.zeros((N,2)), np.zeros((N,2)); scene = {n:(a,a+d) for n,a,d in C['scenes']}
+fx, mus = np.zeros((N,2)), np.zeros((N,2)); scene = {n:(a,a+d) for n,a,d,_ in C['scenes']}; HOLD = {n:h for n,_,_,h in C['scenes']}
 def add(bus, t, x, gain=1., pan=0.):
     i = int(t*SR); x = x[:max(0,N-i)]
     if i >= 0 and len(x): bus[i:i+len(x),0] += x*gain*np.cos((pan+1)*np.pi/4); bus[i:i+len(x),1] += x*gain*np.sin((pan+1)*np.pi/4)
@@ -45,7 +45,13 @@ CH = [(48,[60,64,67,71]),(45,[60,64,67,69]),(50,[62,65,69,72]),(43,[59,62,65,69]
 PLAY = dict(magnet=(1,0,0),title=(1,1,1),crowd=(1,1,1),dimensions=(1,1,1),circle=(.8,.6,0),claim=(1,1,1),stakes=(1,1,1),homework=(.55,1,0),syllogism=(1,1,.8),close=(.9,.7,0))
 def who(t):
     for n,(a,b) in scene.items():
-        if a <= t < b: return n,t-a
+        if a <= t < b:
+            u = t-a                                                              # film time -> scene time, as in scenes.js
+            for h,e in HOLD[n]:
+                if u <= h: break
+                u = max(h,u-e)
+                if u == h: break
+            return n,u
     return None,0
 heat = np.array([x['m'] for x in EV['heat']])
 for k in range(int(C['total']/(B/2))):
@@ -70,6 +76,8 @@ def room(x, g):                                      # a small wooden room
     for d,a in ((.011,.30),(.019,.24),(.031,.19),(.047,.14),(.071,.10),(.103,.06)): i = int(d*SR); y[i:] += g*a*x[:-i,::-1]
     return y
 hiss = np.stack([band(rng.normal(0,1,N),300,6000) for _ in range(2)],1)*.0016; mix = room(mus,1.)*.78+room(fx,.7)*.95+hiss
-f = np.ones(N); q = int(1.6*SR); f[-q:] = np.linspace(1,0,q)**1.5; mix *= f[:,None]; mix = np.tanh(mix/np.abs(mix).max()*1.5)/np.tanh(1.5)*.89
+f = np.ones(N); q = int(1.6*SR); f[-q:] = np.linspace(1,0,q)**1.5; mix *= f[:,None]; k = .89/np.abs(mix).max()
+for stem,x in (('band',room(mus,1.)*.78+hiss),('foley',room(fx,.7)*.95)): wavfile.write(sys.argv[3].replace('.wav',f'.{stem}.wav'),SR,(np.clip(x*f[:,None]*k*1.3,-1,1)*32767).astype('int16'))   # for the narrator to duck separately
+mix = np.tanh(mix/np.abs(mix).max()*1.5)/np.tanh(1.5)*.89
 wavfile.write(sys.argv[3],SR,(mix*32767).astype('int16')); print('seconds',N/SR,'rms',mix.std().round(4),'clipped',int((np.abs(mix)>.999).sum()))
 for n,(a,b) in scene.items(): x = mix[int(a*SR):int(b*SR)]; print('%-11s rms %.3f peak %.2f'%(n,x.std(),np.abs(x).max()))
