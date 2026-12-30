@@ -1,0 +1,441 @@
+1
+00:00:00,300 --> 00:00:02,700
+This is a magnet.
+
+2
+00:00:03,000 --> 00:00:05,300
+Heat it up enough…
+
+3
+00:00:05,600 --> 00:00:07,600
+…and it isn’t.
+
+4
+00:00:07,900 --> 00:00:10,800
+At one exact temperature,
+it simply stops.
+
+5
+00:00:15,600 --> 00:00:18,300
+Why? Picture a crowd
+of tiny magnets.
+
+6
+00:00:18,700 --> 00:00:21,400
+Each one can only say
+up, or down.
+
+7
+00:00:21,900 --> 00:00:24,600
+Each one likes to agree
+with its neighbours.
+
+8
+00:00:25,100 --> 00:00:27,500
+But heat makes them fidget.
+
+9
+00:00:27,900 --> 00:00:31,700
+Too much, and the whole
+agreement falls apart.
+
+10
+00:00:33,100 --> 00:00:35,700
+So what does it cost
+to disagree?
+
+11
+00:00:36,000 --> 00:00:38,800
+Each quarrel between neighbours
+takes a little energy.
+
+12
+00:00:39,200 --> 00:00:44,000
+And every quarrel multiplies the odds
+by the same number. Call it q.
+
+13
+00:00:44,400 --> 00:00:47,900
+In the cold, q is tiny.
+Quarrels are rare.
+
+14
+00:00:48,300 --> 00:00:52,500
+In the heat, q is nearly one.
+Quarrels cost almost nothing.
+
+15
+00:00:53,100 --> 00:00:55,700
+Then why doesn’t everything
+just agree?
+
+16
+00:00:56,000 --> 00:01:00,200
+Take 27 magnets. Only two patterns
+agree completely.
+
+17
+00:01:00,600 --> 00:01:03,300
+134 million don’t.
+
+18
+00:01:03,700 --> 00:01:06,600
+So order is cheap,
+but mess is everywhere.
+
+19
+00:01:07,100 --> 00:01:11,600
+A magnet is a tug of war.
+Heat it, and the balance tips.
+
+20
+00:01:12,300 --> 00:01:16,000
+Now add up every pattern,
+each weighted by its odds.
+
+21
+00:01:16,500 --> 00:01:19,500
+That one sum knows everything
+the crowd will ever do.
+
+22
+00:01:20,100 --> 00:01:24,100
+But a cube just ten magnets wide
+has this many patterns.
+
+23
+00:01:25,100 --> 00:01:28,100
+Nobody can list them.
+You need a shortcut.
+
+24
+00:01:28,700 --> 00:01:33,500
+And shape matters. In a line, one
+quarrel cuts the crowd in half.
+
+25
+00:01:34,000 --> 00:01:36,900
+That’s cheap. So a line
+never stays a magnet.
+
+26
+00:01:37,500 --> 00:01:41,300
+On a sheet, rebels need a wall of
+quarrels all the way round.
+
+27
+00:01:41,800 --> 00:01:46,600
+Bigger patch, longer wall, higher
+price. So the crowd can hold.
+
+28
+00:01:47,700 --> 00:01:52,750
+It’s called the Ising model.
+In a line, it was solved in 1925.
+
+29
+00:01:53,050 --> 00:01:57,100
+On a flat sheet, Lars Onsager
+solved it in 1944.
+
+30
+00:01:57,500 --> 00:02:00,100
+But we don’t live
+on a flat sheet.
+
+31
+00:02:00,700 --> 00:02:04,800
+82 years later, the cube
+had still not been solved.
+
+32
+00:02:05,500 --> 00:02:10,000
+Why is the cube so hard? Because the
+same sum can be done by counting loops.
+
+33
+00:02:10,500 --> 00:02:15,300
+Per magnet: three small squares, then
+twenty-two loops of six, and so on.
+
+34
+00:02:15,900 --> 00:02:20,200
+On a flat sheet, loops lie flat,
+and the sum can be tamed.
+
+35
+00:02:20,800 --> 00:02:23,900
+In a cube, they can tie
+themselves in knots.
+
+36
+00:02:24,400 --> 00:02:28,000
+This is the shortest one that fits:
+24 steps.
+
+37
+00:02:28,700 --> 00:02:32,300
+In 1952, Lee and Yang
+tried something odd.
+
+38
+00:02:32,700 --> 00:02:35,800
+Give every down magnet
+a tag, called t.
+
+39
+00:02:36,300 --> 00:02:39,600
+For two magnets, the whole sum
+is this short.
+
+40
+00:02:40,600 --> 00:02:42,600
+Now ask: when is it zero?
+
+41
+00:02:43,000 --> 00:02:47,200
+Only when t sits here: q to the left,
+and the rest straight up.
+
+42
+00:02:47,700 --> 00:02:52,600
+By Pythagoras, that’s always exactly
+one from the middle. A circle.
+
+43
+00:02:53,300 --> 00:02:57,300
+27 magnets give 27 zeros.
+All on the circle.
+
+44
+00:02:57,800 --> 00:03:02,300
+Only one point on it is real life:
+t equals one, with no outside pull.
+
+45
+00:03:02,900 --> 00:03:06,400
+As the crowd cools,
+the zeros creep towards it.
+
+46
+00:03:06,900 --> 00:03:11,100
+In an endless cube, touching it
+is how a magnet is born.
+
+47
+00:03:12,100 --> 00:03:15,900
+Why? Because small crowds
+change their minds smoothly.
+
+48
+00:03:16,600 --> 00:03:19,000
+But an endless crowd
+can snap.
+
+49
+00:03:19,800 --> 00:03:24,700
+Smooth sums never snap. A zero is the
+only place they’re allowed to break.
+
+50
+00:03:25,700 --> 00:03:30,250
+In December 2026, four physicists
+said they’d cracked the cube.
+
+51
+00:03:30,550 --> 00:03:33,150
+An AI supplied
+the main derivations.
+
+52
+00:03:33,550 --> 00:03:37,250
+Not with a neat formula, but an
+endless list of whole numbers.
+
+53
+00:03:38,450 --> 00:03:41,150
+Where do the numbers
+come from? The circle.
+
+54
+00:03:41,550 --> 00:03:45,550
+Let every zero drop its shadow
+on a ruler, from nought to one.
+
+55
+00:03:46,250 --> 00:03:49,650
+Average the shadows,
+and you get one, one, one.
+
+56
+00:03:50,150 --> 00:03:55,250
+Average their squares: three, six,
+nine, eight, seven.
+
+57
+00:03:55,850 --> 00:03:58,850
+Then their cubes,
+and so on, for ever.
+
+58
+00:03:59,850 --> 00:04:03,450
+Swap every up for down,
+and nothing changes.
+
+59
+00:04:04,050 --> 00:04:09,350
+Galois theory is the maths of swaps like
+that. It gives a formula for every number.
+
+60
+00:04:09,950 --> 00:04:12,950
+And then the whole cube
+fits in one sum.
+
+61
+00:04:13,850 --> 00:04:17,950
+We counted seven rows ourselves.
+The three in the paper match.
+
+62
+00:04:18,450 --> 00:04:22,750
+The rest agree with a series physicists
+have trusted for decades.
+
+63
+00:04:23,850 --> 00:04:27,950
+But does it work? We simulated the
+cube at its hardest temperature.
+
+64
+00:04:28,550 --> 00:04:31,950
+With no rows, the answer
+is far too high.
+
+65
+00:04:32,550 --> 00:04:35,450
+Each new row brings it
+down towards the truth.
+
+66
+00:04:36,150 --> 00:04:40,650
+It always gets there. But halving the
+doubt can take four times the rows.
+
+67
+00:04:41,350 --> 00:04:44,750
+So “exact” means a recipe
+that never ends.
+
+68
+00:04:45,850 --> 00:04:49,950
+And right at that temperature,
+something strange happens.
+
+69
+00:04:50,550 --> 00:04:52,950
+Stand back,
+and it looks the same.
+
+70
+00:04:53,450 --> 00:04:56,050
+Stand back again.
+Still the same.
+
+71
+00:04:56,650 --> 00:05:00,350
+With no natural size,
+the details stop mattering.
+
+72
+00:05:01,050 --> 00:05:05,350
+So every magnet like this one
+fades along the same curve.
+
+73
+00:05:06,850 --> 00:05:09,450
+If it holds up,
+it’s a very big deal.
+
+74
+00:05:09,750 --> 00:05:13,650
+Near its critical point, water obeys
+the same numbers as the cube.
+
+75
+00:05:13,950 --> 00:05:16,750
+And the cube has a twin
+in particle physics.
+
+76
+00:05:17,050 --> 00:05:19,950
+Smooth things might just be
+counting, underneath.
+
+77
+00:05:20,450 --> 00:05:23,450
+But it’s brand new,
+and not yet peer reviewed.
+
+78
+00:05:23,850 --> 00:05:26,050
+One: do the numbers fit?
+
+79
+00:05:26,250 --> 00:05:30,350
+To one part in a million, going by
+the first 34 rows.
+
+80
+00:05:30,650 --> 00:05:32,850
+Two: did a computer
+check the proof?
+
+81
+00:05:33,050 --> 00:05:35,050
+The authors say yes.
+
+82
+00:05:35,350 --> 00:05:38,150
+Three: did they prove
+the right thing?
+
+83
+00:05:38,650 --> 00:05:40,650
+Because logic has a catch.
+
+84
+00:05:40,950 --> 00:05:43,250
+“All magnets are cupcakes.”
+
+85
+00:05:43,450 --> 00:05:45,450
+“This is a magnet.”
+
+86
+00:05:45,650 --> 00:05:48,050
+“So this is a cupcake.”
+
+87
+00:05:48,700 --> 00:05:51,450
+Perfectly logical.
+Completely wrong.
+
+88
+00:05:51,650 --> 00:05:55,950
+A computer can check every step.
+People must check the start.
+
+89
+00:05:56,650 --> 00:05:59,050
+So, has the cube been solved?
+
+90
+00:05:59,450 --> 00:06:02,450
+A hundred years
+of yes and no…
+
+91
+00:06:02,850 --> 00:06:06,250
+…and now we wait
+for one more.

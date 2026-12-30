@@ -128,7 +128,33 @@ def stamp():
     extrude([(-1.25,-.42),(1.25,-.42),(1.25,0),(-1.25,0)], .8, w, .06); extrude([(-1.2,-.56),(1.2,-.56),(1.2,-.43),(-1.2,-.43)], .75, b, .02)
     shoot(s, 'stamp', (1.6,-8.6,2.0), (0,0,.5), 72)
 
-PROPS = dict(magnet=magnet, clip=clip, cupcake=cupcake, kettle=kettle, glass=glass, stamp=stamp,
+def beam():                                             # the balance comes in three pieces, so that the film can tip it
+    s = reset(); m = mat(.62,.2,1.); d = mat(.05,.4)
+    tube([(-2.6,0,-.1),(-1.3,0,.16),(0,0,.22),(1.3,0,.16),(2.6,0,-.1)], .1, m, taper=[.7,1,1.35,1,.7])
+    for x in (-2.6,2.6): bpy.ops.mesh.primitive_torus_add(major_radius=.15, minor_radius=.045, rotation=(math.pi/2,0,0), location=(x,0,-.26)); bpy.context.object.data.materials.append(m)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.24, location=(0,-.02,.2)); bpy.context.object.data.materials.append(d); bpy.context.object.data.polygons.foreach_set('use_smooth',[True]*len(bpy.context.object.data.polygons))
+    shoot(s, 'beam', (0,-13,.9), (0,0,0), 78, 1500)
+
+def post():
+    s = reset(); m = mat(.62,.2,1.); d = mat(.05,.35)
+    lathe([(1.25,-2.2),(1.25,-2.05),(1.1,-1.95),(.5,-1.8),(.2,-1.55)], d, 96); lathe([(.14,-1.7),(.11,-.6),(.2,-.5),(.11,-.4),(.09,1.5),(.17,1.62),(.05,1.8)], m, 64)
+    shoot(s, 'post', (0,-13,1.2), (0,0,-.2), 78, 1500)
+
+def pan():
+    s = reset(); m = mat(.62,.2,1.); w = mat(.3,.3,.8)
+    lathe([(.1,-1.32),(.7,-1.26),(1.15,-1.05),(1.22,-.98),(1.16,-.99),(.7,-1.18),(.1,-1.24)], m, 96)
+    for a in (math.pi*.5,math.pi*1.17,math.pi*1.83): tube([(0,0,1.45),(1.18*math.cos(a),1.18*math.sin(a),-1.0)], .022, w)
+    shoot(s, 'pan', (0,-13,1.5), (0,0,.05), 82, 1500)
+
+def knot():                                             # the 24-step trefoil found by evidence/knot.py
+    import json, os
+    s = reset(); P = [Vector(p) for p in json.load(open(os.environ['EVIDENCE']))['knot']]; c = sum(P, Vector())/len(P); n = len(P); hi, bead = mat(.5,.4), mat(.03,.35)
+    for i in range(n): tube([P[i]-c, P[(i+1)%n]-c], .15, hi)
+    for p in P: bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=20, radius=.235, location=p-c); o = bpy.context.object; o.data.materials.append(bead); o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons))
+    shoot(s, 'knot', (5.4,-9.4,5.6), (0,0,0), 74, 1300)
+
+PROPS = dict(beam=beam, post=post, pan=pan, knot=knot,
+    magnet=magnet, clip=clip, cupcake=cupcake, kettle=kettle, glass=glass, stamp=stamp,
     line=lambda: lattice('line',5,1,1,(1.2,-12,2.2),(0,0,0),78), sheet=lambda: lattice('sheet',5,5,1,(3.0,-11.5,8.2),(0,0,0),70),
     cube=lambda: lattice('cube',5,5,5,(6.2,-12.5,6.6),(0,0,0),66))
 for k in (WANT or PROPS): PROPS[k]()

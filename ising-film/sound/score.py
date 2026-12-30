@@ -42,7 +42,10 @@ for kind,t,v in C['cues']:
 # THE BAND: pizzicato, upright bass, brushes. Each scene decides who plays. The harmony never fully resolves, because neither does the story.
 B = .5; note = lambda m: 440*2**((m-69)/12)
 CH = [(48,[60,64,67,71]),(45,[60,64,67,69]),(50,[62,65,69,72]),(43,[59,62,65,69])]; RIFF = [0,2,1,3,2,1,3,2]
-PLAY = dict(magnet=(1,0,0),title=(1,1,1),crowd=(1,1,1),dimensions=(1,1,1),circle=(.8,.6,0),claim=(1,1,1),stakes=(1,1,1),homework=(.55,1,0),syllogism=(1,1,.8),close=(.9,.7,0))
+PLAY = dict(magnet=(1,0,0),title=(1,1,1),crowd=(1,1,1),dimensions=(1,1,1),circle=(.8,.6,0),claim=(1,1,1),stakes=(1,1,1),homework=(.55,1,0),syllogism=(1,1,.8),close=(.9,.7,0),
+    price=(.9,1,0),balance=(.8,1,.6),sum=(1,1,1),walls=(1,1,1),loops=(.9,.8,0),pull=(.8,.6,0),snap=(.8,.8,.5),shadows=(.9,.6,0),recipe=(1,1,1),test=(1,1,.8),zoom=(.7,.5,0))          # the long cut
+SHIFT = dict(balance=5,sum=-2,walls=3,loops=-4,pull=5,snap=-2,shadows=3,recipe=0,test=5,zoom=-4); FIGURE = dict(price=[0,1,2,3,2,1,2,1],balance=[3,2,0,2,3,2,1,0],loops=[0,2,3,2,0,2,3,1],pull=[0,3,2,3,1,3,2,3],shadows=[3,1,2,0,3,1,2,1],zoom=[0,1,0,2,0,1,0,3])   # six minutes needs more than one tune
+HUSH = dict(sum=[(12.9,14.2)],snap=[(5.7,7.6)],balance=[(14.9,15.9)])          # breaths before the stamp, after the snap, as the balance tips
 def who(t):
     for n,(a,b) in scene.items():
         if a <= t < b:
@@ -57,7 +60,8 @@ heat = np.array([x['m'] for x in EV['heat']])
 for k in range(int(C['total']/(B/2))):
     t = k*B/2; n,u = who(t)
     if n is None: continue
-    piz,bas,bru = PLAY[n]; root,ch = CH[(k//16)%4]; m = ch[RIFF[k%8]]; sw = (.045 if k%2 else 0)+rng.normal(0,.004); wob = 0
+    piz,bas,bru = PLAY[n]; root,ch = CH[(k//16)%4]; sh = SHIFT.get(n,0); root,ch = root+(sh if sh < 5 else sh-12),[c+sh for c in ch]; m = ch[FIGURE.get(n,RIFF)[k%8]]; sw = (.045 if k%2 else 0)+rng.normal(0,.004); wob = 0
+    if any(a < u < b for a,b in HUSH.get(n,())): continue
     if n == 'magnet' and u >= 5.45: continue                                     # the music dies with the magnet
     if n == 'dimensions' and 10.7 < u < 12.2: continue                           # a held breath before "82"
     if n == 'syllogism' and 9.3 < u < 10.6: continue                             # …and before the stamp lands

@@ -14,7 +14,15 @@ const plate = (cx, cy, w, h, at, key, o = {}) => { put(Oval(key, w, h, 'yellow')
 const FL = [[.46,0],[.6,.2],[.63,.4],[.75,.25],[.87,.46],[.97,.68],[.93,.87],[.78,1],[.22,1],[.07,.87],[.03,.64],[.13,.42],[.2,.26],[.29,.47],[.37,.3],[.33,.13]];
 const flame = (w, h, k) => { const r = rng('fl' + k); return FL.map(([x, y]) => [(x + (r() - .5) * .07 * (1 - y)) * w, (y + (y < .97 ? (r() - .5) * .09 : 0) + .03) * h]); };
 
-const SCENES = [
+function zerosOnCircle(t, { cx, cy, R, at, pins, creep, over, ray = 1 }) {        // the 27 zeros of a 3x3x3 crowd, creeping towards 1 as it cools
+  inkAt('ax', [[cx - R - 83, cy], [cx + R + 83, cy]], 4, at + .8, .4); inkAt('ay', [[cx, cy - R - 83], [cx, cy + R + 83]], 4, at + 1.1, .4); inkAt('unit', ring(cx, cy, R, R, 90), 11, at + 1.4, 1);
+  const ks = EV.zeros, p = clamp((t - creep) / over), e = p * p * (3 - 2 * p), Z = ks[Math.round(e * (ks.length - 1))], A = [...Z.flatMap(a => [a, -a]), Math.PI].sort((a, b) => Math.abs(b) - Math.abs(a));
+  A.forEach((a, i) => { const on = pins + i * .085; cue('pin', on, .5); if (t < on || !ray) return; const x = cx + Math.cos(a) * R, y = cy - Math.sin(a) * R; Strip(cx, cy, x, y, 8, 'blue', 'z' + i); });
+  A.forEach((a, i) => { const on = pins + i * .085; if (t < on) return; put(sprite('pin', 34, 34, (x, r) => fillPaper(x, r, ovalPts(r, 34, 34, 9), COL.pink, 34, 34), .7), cx + Math.cos(a) * R, cy - Math.sin(a) * R, { at: on, mute: 1, boil: 0 }); });
+  return A;
+}
+
+const SHORT = [
 { name: 'magnet', dur: 11, cap: [[.3, 2.4, 'This is a magnet.'], [3, 2.3, 'Heat it up enough…'], [5.6, 2, '…and it isn’t.'], [7.9, 2.9, 'At one exact temperature,\nit simply stops.']],
   draw(t) {
     stock('grey'); plate(540, 1040, 980, 640, -9, 'p1');
@@ -57,10 +65,7 @@ const SCENES = [
 { name: 'circle', dur: 17.4, holds: [[3.3, 1.55], [7.1, .7]], cap: [[.3, 2.9, 'In 1952, Lee and Yang\nfound a strange clue.'], [3.5, 3.5, 'Turn the crowd into one equation,\nand ask when it equals zero.'], [7.3, 2.8, 'Every answer lands\non a perfect circle.'], [10.4, 2.9, 'As the crowd cools,\nthey creep towards one point.'], [13.6, 3.5, 'In an endless cube, touching it\nis how a magnet is born.']],
   draw(t) {
     stock('grey'); const cx = 540, cy = 860, Ra = 372; put(Paper('gr', 980, 980, 'green', 14), cx, cy, { at: .3, r: -1.2, how: 'right', boil: 0 });
-    inkAt('ax', [[cx - 455, cy], [cx + 455, cy]], 4, 1.1, .4); inkAt('ay', [[cx, cy - 455], [cx, cy + 455]], 4, 1.4, .4); inkAt('unit', ring(cx, cy, Ra, Ra, 90), 11, 1.7, 1); put(Fig('Fig. 3   27 magnets, 27 zeros, computed exactly'), 540, 322, { at: 1.2, mute: 1 });
-    const ks = EV.zeros, p = clamp((t - 10.5) / 5.6), e = p * p * (3 - 2 * p), Z = ks[Math.round(e * (ks.length - 1))], A = [...Z.flatMap(a => [a, -a]), Math.PI].sort((a, b) => Math.abs(b) - Math.abs(a));
-    A.forEach((a, i) => { const at = 7.3 + i * .085; cue('pin', at, .5); if (t < at) return; const x = cx + Math.cos(a) * Ra, y = cy - Math.sin(a) * Ra; Strip(cx, cy, x, y, 8, 'blue', 'z' + i); }); 
-    A.forEach((a, i) => { const at = 7.3 + i * .085; if (t < at) return; put(sprite('pin', 34, 34, (x, r) => fillPaper(x, r, ovalPts(r, 34, 34, 9), COL.pink, 34, 34), .7), cx + Math.cos(a) * Ra, cy - Math.sin(a) * Ra, { at, mute: 1, boil: 0 }); });
+    put(Fig('Fig. 3   27 magnets, 27 zeros, computed exactly'), 540, 322, { at: 1.2, mute: 1 }); zerosOnCircle(t, { cx, cy, R: Ra, at: .3, pins: 7.3, creep: 10.5, over: 5.6 });
     if (t > 10.4) { inkAt('target', ring(cx + Ra, cy, 44, 44, 40), 9, 10.4, .4); put(Clipping('here', 58), cx + Ra + 6, cy + 112, { at: 10.9, r: -6 }); cue('creep', 10.7, 5); }
     if (t > 3.4) { const w = words(['crowd', '=', '0'], 212, 118, 3.8, .45); }
   } },
@@ -115,7 +120,8 @@ const SCENES = [
     if (t > 13.3) { inkAt('st0', ring(540, 178, 508, 78, 70), 9, 14.9, .8); }
   } },
 
-{ name: 'close', dur: 17.6, cap: [[.3, 2.4, 'So, has the cube been solved?'], [3.1, 3, 'A hundred years\nof yes and no…'], [6.5, 3.4, '…and now we wait\nfor one more.']],
+{ name: 'close', dur: 17.6, credits: [['The claim', 860, 0], ['Li, Li, Qi and Sun, arXiv 2612.31314, 18 December 2026', 915, 1], ['Preprint. Not peer reviewed as of 30 December 2026.', 965, 1], ['Made for this film', 1075, 0], ['Simulation, zeros and integer recount: original calculations', 1130, 1], ['Comparison value: Ferrenberg, Xu and Landau, 2018', 1180, 1], ['Narration: a synthetic voice (Piper, “Cori”)', 1230, 1], ['Collage style inspired by Artful Being’s film on Boolean logic', 1325, 1]],
+  cap: [[.3, 2.4, 'So, has the cube been solved?'], [3.1, 3, 'A hundred years\nof yes and no…'], [6.5, 3.4, '…and now we wait\nfor one more.']],
   draw(t) {
     stock('grey'); const f = Math.min(EV.cool.length - 1, Math.max(0, Math.floor((t - 2.2) * 9))), hole = (i, j) => i >= 4 && i <= 9 && j >= 3 && j <= 8; cue('shuffle', .2, 1.6); for (let q = 0; q < 4; q++) cue('fidget', 2.4 + q * 1.1, .8 - q * .17);
     g.save(); g.translate(46, 0); crowd(EV.cool[f].g, t < 3 ? .2 : -1, { skip: hole }); g.restore();
@@ -125,10 +131,12 @@ const SCENES = [
     const spr = k % 2 ? upTile(330) : dnTile(330); if (t > 1.7) { g.save(); g.translate(cx, cy); g.scale(1, flat ? .28 : 1); g.translate(-cx, -cy); put(spr, cx, cy, { r: k % 2 ? -2 : 2 }); g.restore(); }
     if (t > 10.3) { put(sprite('endc', W + 60, H + 60, x => x.drawImage(IMG.stock_cream, 0, 0, W + 60, H + 60), 2), 540, 960, { at: 10.3, how: 'down', boil: 0 });
       if (t > 10.8) { words(['Yes?'], 420, 210, 10.9, .3, { cx: 300, bg: 'pink' }); words(['No?'], 580, 210, 11.3, .3, { cx: 770, bg: 'blue' });
-        [['The claim', 860, 0], ['Li, Li, Qi and Sun, arXiv 2612.31314, 18 December 2026', 915, 1], ['Preprint. Not peer reviewed as of 30 December 2026.', 965, 1], ['Made for this film', 1075, 0], ['Simulation, zeros and integer recount: original calculations', 1130, 1], ['Comparison value: Ferrenberg, Xu and Landau, 2018', 1180, 1], ['Narration: a synthetic voice (Piper, “Cori”)', 1230, 1], ['Collage style inspired by Artful Being’s film on Boolean logic', 1325, 1]].forEach(([s, y, b], i) => put(Printed(s, b ? 36 : 54, b ? { font: ITAL, weight: 700, style: 'italic', track: '-.6px' } : { font: SERIF, weight: 900 }), 540, y, { at: 11.7 + i * .1, mute: 1 })); } }
+        this.credits.forEach(([s, y, b], i) => put(Printed(s, b ? 36 : 54, b ? { font: ITAL, weight: 700, style: 'italic', track: '-.6px' } : { font: SERIF, weight: 900 }), 540, y, { at: 11.7 + i * .1, mute: 1 })); } }
   } },
 ];
-let TOTAL = 0; for (const s of SCENES) { s.holds ||= []; s.t0 = TOTAL; s.len = s.dur + s.holds.reduce((a, h) => a + h[1], 0); TOTAL += s.len; }
+let SCENES, TOTAL;                                         // a CUT is a running order of scenes
+function useCut(list) { SCENES = list; TOTAL = 0; for (const s of SCENES) { s.holds ||= []; s.t0 = TOTAL; s.len = s.dur + s.holds.reduce((a, h) => a + h[1], 0); TOTAL += s.len; } }
+useCut(SHORT);
 const sceneTime = (s, u) => { for (const [h, e] of s.holds) { if (u <= h) break; u = Math.max(h, u - e); if (u === h) break; } return u; };   // film time -> scene time
 const spans = s => s.cap.map(([a, d, x]) => { HOLDS = s.holds; const b = later(a), e = s.holds.filter(([h]) => h > a && h <= a + d + .35).reduce((q, h) => q + h[1], 0); return [b, d + e, x]; });
 
@@ -139,4 +147,4 @@ function renderAt(T) {                                     // one photographed f
   } else { NOW = t; sceneStart = s.t0; s.draw(t); }
   for (const [a, d, txt] of spans(s)) if (u >= a && u < a + d) Caption(txt);
 }
-function collectCues() { cues = []; for (const s of SCENES) { sceneStart = s.t0; HOLDS = s.holds; if (s.t0) cues.push(['page', s.t0, 1]); for (let t = 0; t < s.dur; t += .25) { NOW = t; s.draw(t); } } const seen = new Set(), out = cues.filter(c => { const k = c[0] + c[1]; return seen.has(k) ? 0 : seen.add(k); }).sort((a, b) => a[1] - b[1]); cues = null; return { total: TOTAL, scenes: SCENES.map(s => [s.name, s.t0, s.len, s.holds]), cues: out, captions: SCENES.flatMap(s => spans(s).map(([a, d, x]) => [+(s.t0 + a).toFixed(2), +d.toFixed(2), x])) }; }
+function collectCues() { cues = []; for (const s of SCENES) { sceneStart = s.t0; HOLDS = s.holds; ENDS = s.dur; if (s.t0) cues.push(['page', s.t0, 1]); for (let t = 0; t < s.dur; t += .25) { NOW = t; s.draw(t); } } const seen = new Set(), out = cues.filter(c => { const k = c[0] + c[1]; return seen.has(k) ? 0 : seen.add(k); }).sort((a, b) => a[1] - b[1]); cues = null; return { total: TOTAL, scenes: SCENES.map(s => [s.name, s.t0, s.len, s.holds]), cues: out, captions: SCENES.flatMap(s => spans(s).map(([a, d, x]) => [+(s.t0 + a).toFixed(2), +d.toFixed(2), x])) }; }

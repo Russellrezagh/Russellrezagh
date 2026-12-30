@@ -1,5 +1,5 @@
 // DOMAIN: the materials on the cutting table, and the gestures a hand can make with them.
-// Paper · Cutout · Clipping · Ink · Strip · Numeral · Stamp · Caption   /   paste · slide · boil
+// Paper · Cutout · Clipping · Formula · Ink · Strip · Numeral · Stamp · Caption   /   paste · slide · boil
 const W = 1080, H = 1920, FPS = 12;                       // shot "on twos", like stop-motion
 const COL = { yellow:'#fcf7cb', green:'#5faa5c', kraft:'#cba98e', pink:'#e394c0', blue:'#93b0ea', white:'#fcfbf7', ink:'#191617' };
 const SERIF = '"Frank Ruhl Libre"', FAT = '"Abril Fatface"', SANS = '"Work Sans"', SUB = '"Open Sans"', ITAL = '"Tinos"', HAND = '"Covered By Your Grace"';
@@ -40,13 +40,19 @@ function Clipping(txt, size = 90, o = {}) {                // a word cut out of 
     x.filter = 'url(#press)'; x.fillStyle = COL.ink; x.font = font; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillText(txt, w / 2, h * .5 + size * (o.base || .315)); x.filter = 'none';
   });
 }
+function Formula(txt, size = 90, o = {}) {                 // a clipping that can carry powers: 'q^4', '(1−y)^n'. Braces group: 'x^{10}'
+  const parts = [...txt.matchAll(/\^\{([^}]*)\}|\^(.)|([^^]+)/g)].map(m => m[3] != null ? [m[3], 0] : [m[1] ?? m[2], 1]), font = up => `900 ${up ? size * .58 : size}px ${SERIF}`;
+  const ws = parts.map(([s, up]) => widthOf(s, font(up))), w = Math.ceil(ws.reduce((a, b) => a + b, 0) + size * .4), h = Math.ceil(size * 1.22);
+  return sprite(`formula:${txt}:${size}:${o.bg || 'white'}`, w, h, (x, r) => { fillPaper(x, r, rectPts(r, w, h, size * .1), COL[o.bg || 'white'], w, h); x.filter = 'url(#press)'; x.fillStyle = COL.ink; let at = size * .2; parts.forEach(([s, up], i) => { x.font = font(up); x.fillText(s, at, h * .5 + size * (up ? -.04 : .33)); at += ws[i]; }); x.filter = 'none'; });
+}
 function Printed(txt, size, o = {}) {                      // ink straight onto the page: numerals, figure labels, handwriting
   const font = `${o.style || ''} ${o.weight || 400} ${size}px ${o.font || FAT}`, w = Math.ceil(widthOf(txt, font) + size * .3), h = Math.ceil(size * 1.35);
   return sprite(`print:${txt}:${size}:${font}:${o.color || ''}`, w, h, x => {
     x.filter = size > 200 ? 'url(#bleed)' : 'url(#press)'; x.fillStyle = o.color || COL.ink; x.font = font; x.textAlign = 'center'; if (o.track) x.letterSpacing = o.track; x.fillText(txt, w / 2, h * .74); x.filter = 'none';
   }, 0);
 }
-const Fig = txt => Printed(txt, 37, { font: ITAL, weight: 700, style: 'italic', track: '-1.2px' });
+let FIGS = null;                                           // a cut that borrows a scene may renumber its figures
+const Fig = txt => Printed(txt.replace(/^Fig\. (\d+)/, (m, n) => `Fig. ${(FIGS && FIGS[n]) || n}`), 37, { font: ITAL, weight: 700, style: 'italic', track: '-1.2px' });
 const Hand = (txt, size = 130) => Printed(txt, size, { font: HAND });
 function StampMark(txt, size = 64) {
   const font = `900 ${size}px ${SANS}`, w = Math.ceil(widthOf(txt, font) + size * .8), h = Math.ceil(size * 1.6);
@@ -54,9 +60,9 @@ function StampMark(txt, size = 64) {
 }
 
 // GESTURES -------------------------------------------------------------------------------------------------------------
-let NOW = 0, CLOCK = 0, HOLDS = [];                         // NOW: scene time, which can hold for the narrator. CLOCK: film time, so paper keeps breathing
+let NOW = 0, CLOCK = 0, HOLDS = [], ENDS = Infinity;                         // NOW: scene time, which can hold for the narrator. CLOCK: film time, so paper keeps breathing
 const later = at => at + HOLDS.reduce((s, [h, e]) => s + (at > h ? e : 0), 0);
-const cue = (kind, at, v = 1) => { if (cues) cues.push([kind, +(sceneStart + later(at)).toFixed(3), v]); };
+const cue = (kind, at, v = 1) => { if (cues && at < ENDS) cues.push([kind, +(sceneStart + later(at)).toFixed(3), v]); };
 function put(spr, x, y, o = {}) {                          // paste | slide a thing into place; it then breathes ("boils") slightly
   const at = o.at ?? -9, how = o.how || 'paste'; if (at > -9 && !o.mute) cue(o.sound || (how === 'paste' ? 'paste' : 'slide'), at, o.v || 1);
   const k = frameOf(NOW, at); if (k < 0 || (o.until != null && NOW >= o.until && !o.exit)) return;
