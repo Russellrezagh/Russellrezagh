@@ -43,19 +43,6 @@ def hat():
         for k in range(n): f.append((i*n+k,i*n+(k+1)%n,(i+1)*n+(k+1)%n,(i+1)*n+k))
     mesh('brim', v, f, felt); shoot(s, 'hat', (.8,-8.6,2.2), (0,0,.55), 82, 2300)
 
-def telephone():
-    s = reset(); m, dk, white, steel = mat(.035,.18), mat(.01,.3), mat(.9,.4), mat(.75,.2,1.)
-    v = []; 
-    for z,(w,d,y) in ((0,(1.35,1.15,0)),(.16,(1.36,1.16,0)),(.9,(.78,.62,.32)),(1.25,(.66,.42,.42)),(1.34,(.6,.36,.42))): v += [(w*math.copysign(abs(math.cos(a))**.55,math.cos(a)), y+d*math.copysign(abs(math.sin(a))**.55,math.sin(a)), z) for a in (2*math.pi*k/64 for k in range(64))]
-    mesh('body', v, [(i*64+k,i*64+(k+1)%64,(i+1)*64+(k+1)%64,(i+1)*64+k) for i in range(4) for k in range(64)]+[tuple(4*64+k for k in range(64))], m)
-    tilt = (.86,0,0); c = Vector((0,-.52,.62)); up = Vector((0,-math.sin(.86),math.cos(.86))); rt = Vector((1,0,0)); fw = rt.cross(up)*-1
-    d = disc(*(c+up*.05),.66,.08,steel,tilt,64); disc(*(c+up*.09),.60,.06,white,tilt,64); disc(*(c+up*.13),.25,.05,m,tilt,48)
-    for i in range(10): a = .5+i*.5; p = c+up*.13+rt*(.43*math.cos(a))+(up.cross(rt))*(.43*math.sin(a)); disc(*p,.095,.03,dk,tilt,24)
-    for sx in (-1,1): box(sx*.42,.42,1.42,.12,.5,.3,m,.05)
-    pts = [(-1.05,.42,1.62),(-.7,.42,1.78),(0,.42,1.86),(.7,.42,1.78),(1.05,.42,1.62)]; tube(pts,.17,m,taper=[1.1,.95,.9,.95,1.1])
-    for sx in (-1,1): o = lathe([(.2,-.3),(.4,-.28),(.42,-.12),(.3,.05),(.18,.16)], m, 48); o.location = (sx*1.12,.42,1.54); o.rotation_euler = (0,sx*-.12,0)
-    shoot(s, 'telephone', (1.6,-9,4.2), (0,.1,.98), 78, 1700)
-
 def frame():                                                                                               # the notice board's frame; its cork is kraft paper
     s = reset(); m = mat(.42,.5,0,.12)
     for sz in (-1,1): box(0,0,sz*1.85,5.44,.24,.24,m,.04)
@@ -134,4 +121,4 @@ def books():                                                                    
         box(x+math.sin(a)*(d/2+.04),-math.cos(a)*(d/2+.04),z-h/2,.7,.012,h*.45,page,.0,(0,0,a))
     shoot(s, 'books', (2.2,-9.5,4.2), (0,0,1.38), 70, 1400)
 
-for f in WANT or ['typewriter','hat','telephone','frame','coins','stopwatch','lamp','engine','wheel','cog','lens','pin','scissors','books']: globals()[f]()
+for f in WANT or ['typewriter','hat','frame','coins','stopwatch','lamp','engine','wheel','cog','lens','pin','scissors','books']: globals()[f]()
