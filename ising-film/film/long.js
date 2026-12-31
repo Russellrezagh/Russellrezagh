@@ -38,7 +38,7 @@ borrow('magnet'), borrow('title'), borrow('crowd'),
 
 { name: 'balance', dur: 19.2, cap: [[.3, 2.6, 'Then why doesn’t everything\njust agree?'], [3.2, 4.2, 'Take 27 magnets. Only two patterns\nagree completely.'], [7.8, 2.7, '134 million don’t.'], [10.9, 2.9, 'So order is cheap,\nbut mess is everywhere.'], [14.3, 4.5, 'A magnet is a tug of war.\nHeat it, and the balance tips.']],
   draw(t) {
-    stock('grey'); plate(540, 1200, 700, 230, .2, 'pb'); put(Fig('Fig. 3   order against mess'), 270, 150, { at: .4, mute: 1 });
+    hush(14.9, 1); stock('grey'); plate(540, 1200, 700, 230, .2, 'pb'); put(Fig('Fig. 3   order against mess'), 270, 150, { at: .4, mute: 1 });
     const cx = 540, cy = 470, hot = clamp((t - 15.2) / .9), swing = (a, w) => t > a ? Math.exp(-(t - a) * 1.6) * Math.sin((t - a) * 5) * w : 0;
     let a = 0; if (t > 3.9) a = -9 * out3((t - 3.9) / .6) + swing(4.3, 3); if (t > 8) a = -9 + 3.5 * out3((t - 8) / .8) + swing(8.6, 2); if (t > 15.2) a = lerp(-5.5, 11, out3(hot)) + swing(16, 4); a = Math.round(a * 2) / 2;
     if (t > 15) for (const [i, c, w, h] of [[0, 'kraft', 330, 380], [1, 'pink', 240, 270], [2, 'yellow', 140, 160]]) put(Shape(`bf${i}:${Math.floor(t * 6) % 4}`, w, h, c, flame(w, h, i + '' + Math.floor(t * 6) % 4)), cx, 1330 - h / 2, { at: 15 + i * .15, how: 'down', sound: i ? 'slide' : 'fire' });
@@ -55,7 +55,7 @@ borrow('magnet'), borrow('title'), borrow('crowd'),
 
 { name: 'sum', dur: 16.4, cap: [[.3, 3.7, 'Now add up every pattern,\neach weighted by its odds.'], [4.5, 3, 'That one sum knows everything\nthe crowd will ever do.'], [8.1, 4, 'But a cube just ten magnets wide\nhas this many patterns.'], [13.1, 3, 'Nobody can list them.\nYou need a shortcut.']],
   draw(t) {
-    stock('cream'); const P = ['111111111', '111101111', '110111111', '000111111', '101010101', '100110111', '000000000', messy(3)];
+    hush(12.9, 1.2); stock('cream'); const P = ['111111111', '111101111', '110111111', '000111111', '101010101', '100110111', '000000000', messy(3)];
     if (t < 8.6) { P.forEach((b, i) => { const x = 170 + (i % 2) * 490, y = 270 + Math.floor(i / 2) * 226, at = .5 + i * .38, n = quarrels(b, 3); if (i) put(Clipping('+', 92, { font: FAT, weight: 400, base: .34, seed: 'pl' + i % 3 }), x - 116 - (i % 2 ? 6 : -4), y, { at: at - .1, mute: 1, r: i % 2 ? 6 : -5 }); put(Mini(b, 3, 56), x + 28, y, { at, r: (rng('mi' + i)() - .5) * 8 }); put(F(n ? `× q^{${n}}` : '× 1', 82, ['yellow', 'white', 'pink'][i % 3]), x + 228, y, { at: at + .16, r: (rng('mj' + i)() - .5) * 8, mute: 1 }); });
       put(Clipping('+ …', 110), 540, 1150, { at: 3.7, r: -3 }); if (t > 4.5) { put(Paper('zz', 760, 220, 'green', 14), 540, 1320, { at: 4.7, how: 'up', r: -1.5 }); put(Clipping('the one sum', 118), 540, 1320, { at: 5.2, r: -2, sound: 'thud' }); } }
     if (t > 7.9) { put(fresh('sumw', 'stock_white'), 540, 960, { at: 7.9, how: 'down', boil: 0 });
@@ -118,7 +118,7 @@ borrow('dimensions', { figs: { 2: 5 } }),
 
 { name: 'snap', dur: 13.6, cap: [[.3, 3.8, 'Why? Because small crowds\nchange their minds smoothly.'], [4.8, 2.4, 'But an endless crowd\ncan snap.'], [8, 4.9, 'Smooth sums never snap. A zero is the\nonly place they’re allowed to break.']],
   draw(t) {
-    stock('book'); put(Paper('sn', 1000, 1080, 'white', 18), 540, 760, { at: .3, how: 'down', r: -.6, boil: 0 }); put(Fig('Fig. 9   how far the crowd leans, as you pull harder'), 540, 280, { at: .6, mute: 1 }); const p = plot(-.35, .35, -1, 1, 120, 960, 1140, 400);
+    hush(5.8, 1.7); stock('book'); put(Paper('sn', 1000, 1080, 'white', 18), 540, 760, { at: .3, how: 'down', r: -.6, boil: 0 }); put(Fig('Fig. 9   how far the crowd leans, as you pull harder'), 540, 280, { at: .6, mute: 1 }); const p = plot(-.35, .35, -1, 1, 120, 960, 1140, 400);
     inkAt('sx', [p(-.35, 0), p(.35, 0)], 4, .7, .3); inkAt('sy', [p(0, -1.06), p(0, 1.06)], 4, .9, .3); [['pull down', -.265, -.09], ['pull up', .275, -.09]].forEach(([s, x, y]) => put(Fig(s), ...p(x, y), { at: 1.1, mute: 1 }));
     inkAt('sm', EV.h.map((h, i) => p(h, EV.mSmall[i])), 14, 1.4, 1.7, '#5277c9'); put(Clipping('27 magnets', 62, { bg: 'blue' }), 280, 520, { at: 2.6, r: -4 });
     if (t > 4.8) { const L = [...EV.hBig.map((h, i) => [-h, -EV.mBig[i]]).reverse(), ...EV.hBig.map((h, i) => [h, EV.mBig[i]])]; L.forEach(([h, m], i) => { const at = 5 + (i < 12 ? i * .06 : .95 + (i - 12) * .06); cue('tick', at, .6); if (t > at) dot(...p(h, m), 'pink', at, 34); }); put(Clipping('32,768 magnets', 62, { bg: 'pink' }), 790, 1010, { at: 6.6, r: 3 }); }

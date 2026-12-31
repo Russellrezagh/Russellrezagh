@@ -71,7 +71,7 @@ if __name__ == '__main__':
     for i, (t, d, txt) in enumerate(caps): x = wavfile.read(take(sys.argv[4], txt))[1].astype(float) / 32768; a = max(0, int((t - .04) * SR)); v[a:a+len(x)] += x[:len(v) - a]
     v = booth(v)[:len(band)]; v = np.pad(v, (0, len(band) - len(v)))
     talk = np.clip(follow((np.abs(v) > .006).astype(float), .05, .38), 0, 1); talk = np.maximum(talk, np.r_[talk[5760:], np.zeros(5760)])   # start stepping back 120 ms early
-    duck, dip = 10 ** (-13.5 * talk / 20), 10 ** (-6 * talk / 20)      # the band steps well back while someone is talking; the foley barely moves
-    voice = v[:, None] * 1.6; bed = band * duck[:, None] * .85 + foley * dip[:, None] * .75; mix = bed + voice; pk = np.abs(mix).max(); mix = np.tanh(mix / pk * 1.15) / np.tanh(1.15) * .9
+    calm = follow(talk, .25, 1.1); duck = dip = 10 ** (-5 * calm / 20)      # the bed sits still, well under the voice, and only leans in a little when nobody speaks
+    voice = v[:, None] * 1.6; bed = band * duck[:, None] * .25 + foley * dip[:, None] * .5; mix = bed + voice; pk = np.abs(mix).max(); mix = np.tanh(mix / pk * 1.15) / np.tanh(1.15) * .9
     wavfile.write(sys.argv[5], SR, (mix * 32767).astype('int16'))
     m = talk > .8; rms = lambda a: np.sqrt(np.mean(a ** 2)); print('voice over bed while speaking: %.1f dB' % (20 * np.log10(rms(voice[m]) / rms(bed[m]))))

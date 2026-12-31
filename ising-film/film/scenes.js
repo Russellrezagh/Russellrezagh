@@ -25,7 +25,7 @@ function zerosOnCircle(t, { cx, cy, R, at, pins, creep, over, ray = 1 }) {      
 const SHORT = [
 { name: 'magnet', dur: 11, cap: [[.3, 2.4, 'This is a magnet.'], [3, 2.3, 'Heat it up enough…'], [5.6, 2, '…and it isn’t.'], [7.9, 2.9, 'At one exact temperature,\nit simply stops.']],
   draw(t) {
-    stock('grey'); plate(540, 1040, 980, 640, -9, 'p1');
+    hush(5.5, 5.2); stock('grey'); plate(540, 1040, 980, 640, -9, 'p1');
     if (t >= 2.9) for (const [i, c, w, h, x] of [[0,'kraft',430,560,540],[1,'pink',320,400,536],[2,'yellow',190,236,544]]) put(Shape(`flame${i}:${Math.floor(t * 6) % 4}`, w, h, c, flame(w, h, i + '' + Math.floor(t * 6) % 4)), x, 1290 - h / 2, { at: 2.9 + i * .17, how: 'down', until: 7.8, exit: 'down', sound: i ? 'slide' : 'fire' });
     const fall = clamp((t - 5.5) * 1.7, 0, 9), drop = fall * fall * 900;
     [[352,1112,-4,.36],[362,1262,7,.34],[724,1138,5,.36],[716,1290,-6,.34]].forEach(([x, y, r, s], i) => { if (i === 0) cue('clink', 5.75); const d = Math.max(0, drop - i % 2 * 0 - (i > 1 ? 60 : 0)); if (y + d < 2100) put(Cutout('clip', s), x, y + d, { r: r + d * .05 * (i % 2 ? 1 : -1) }); });
@@ -58,7 +58,7 @@ const SHORT = [
     put(StampMark('SOLVED 1925', 43), 846, 372, { at: 2.4, r: -9, sound: 'stamp', mul: 1, boil: 0 });
     put(Paper('d2', 960, 432, 'green', 16), 540, 690, { at: 4.2, r: .9, how: 'right' }); put(Cutout('sheet', .74), 400, 726, { at: 4.7, r: 1 }); put(Fig('Fig. 2b   a sheet'), 232, 522, { at: 4.8, mute: 1 }); put(Paper('d2w', 330, 118, 'white', 8), 822, 800, { at: 6, r: -6, mute: 1 }); put(StampMark('SOLVED 1944', 38), 822, 800, { at: 6.2, r: -6, sound: 'stamp', mul: 1, boil: 0 });
     put(Paper('d3', 960, 506, 'kraft', 16), 540, 1180, { at: 7.8, r: -.8, how: 'left' }); put(Cutout('cube', .585), 380, 1200, { at: 8.3, r: 0, sound: 'thud' }); put(Fig('Fig. 2c   a cube'), 214, 962, { at: 8.4, mute: 1 }); put(Clipping('?', 250, { font: FAT, weight: 400, base: .35 }), 800, 1180, { at: 9.2, r: 8, sound: 'thud' });
-    if (t >= 10.9) { put(sprite('flood', W + 60, H + 60, x => x.drawImage(IMG.stock_cream, 0, 0, W + 60, H + 60), 2), 540, 960, { at: 10.9, how: 'down', boil: 0 });
+    hush(10.8, 1.3); if (t >= 10.9) { put(sprite('flood', W + 60, H + 60, x => x.drawImage(IMG.stock_cream, 0, 0, W + 60, H + 60), 2), 540, 960, { at: 10.9, how: 'down', boil: 0 });
       if (t > 11.4) { const y = Math.round(lerp(1944, 2026, out3((t - 11.4) / 1.7))); put(Printed(String(y - 1944), 760), 540, 690, { at: 11.4, sound: 'thud', boil: 0 }); put(Printed('years', 150, { font: SERIF, weight: 900 }), 540, 1110, { at: 12.3 }); put(Fig(`1944 – ${y}`), 540, 1240, { at: 12.3, mute: 1 }); for (let q = 0; q < 8; q++) cue('tick', 11.45 + q * q * .025 + q * .05, .5); } }
   } },
 
@@ -113,7 +113,7 @@ const SHORT = [
 
 { name: 'syllogism', dur: 18, cap: [[.3, 2, 'Because logic has a catch.'], [2.6, 2.3, '“All magnets are cupcakes.”'], [5.1, 2, '“This is a magnet.”'], [7.3, 2.4, '“So this is a cupcake.”'], [10.35, 2.75, 'Perfectly logical.\nCompletely wrong.'], [13.3, 4.3, 'A computer can check every step.\nPeople must check the start.']],
   draw(t) {
-    stock('cream'); plate(540, 1120, 980, 470, .2, 'p8'); if (t < 6) put(Cutout('cupcake', .84), 540, 900, { at: .5, until: 4.9, exit: 'left', sound: 'thud' }); put(Cutout('magnet', .84), 540, 950, { at: 5.2, how: 'right', r: 0 });
+    hush(9.4, 1.2); stock('cream'); plate(540, 1120, 980, 470, .2, 'p8'); if (t < 6) put(Cutout('cupcake', .84), 540, 900, { at: .5, until: 4.9, exit: 'left', sound: 'thud' }); put(Cutout('magnet', .84), 540, 950, { at: 5.2, how: 'right', r: 0 });
     words(['All', 'magnets', 'are', 'cupcakes.'], 178, 92, 2.6, .28); words(['This', 'is', 'a', 'magnet.'], 302, 92, 5.5, .26, { bg: 'yellow' }); words(['So', 'this', 'is', 'a', 'cupcake.'], 426, 92, 7.3, .24, { bg: 'pink' });
     if (t > 8.5) put(Cutout('icing', .86), 540, 700, { at: 8.6, r: 0, sound: 'splat' });
     if (t > 9.6) { const k = t - 9.7, y = k < .25 ? lerp(560, 1010, k * 4) : k < .55 ? 1010 : lerp(1010, -400, clamp((k - .55) * 2.4)); if (k < 1) put(Cutout('stamp', .95), 560, y - 150, { boil: 0 }); if (k > .25) put(Paper('vp', 520, 200, 'white', 12), 560, 1150, { at: 9.95, mute: 1, r: -7, boil: 0 }), put(StampMark('VALID', 104), 560, 1150, { at: 9.95, sound: 'stamp', r: -7, mul: 1, boil: 0 }); }

@@ -61,6 +61,7 @@ function StampMark(txt, size = 64) {
 
 // GESTURES -------------------------------------------------------------------------------------------------------------
 let NOW = 0, CLOCK = 0, HOLDS = [], ENDS = Infinity;                         // NOW: scene time, which can hold for the narrator. CLOCK: film time, so paper keeps breathing
+const hush = (at, dur) => cue('hush', at, dur);            // the band holds its breath
 const later = at => at + HOLDS.reduce((s, [h, e]) => s + (at > h ? e : 0), 0);
 const cue = (kind, at, v = 1) => { if (cues && at < ENDS) cues.push([kind, +(sceneStart + later(at)).toFixed(3), v]); };
 function put(spr, x, y, o = {}) {                          // paste | slide a thing into place; it then breathes ("boils") slightly

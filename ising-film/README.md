@@ -1,7 +1,7 @@
 # 100 Years of Yes/No
 
 A cut-paper film about the 3D Ising model, and a December 2026 preprint that claims to have solved it
-([arXiv 2612.31314](https://arxiv.org/abs/2612.31314)). Vertical, 1080 × 1920, narrated and captioned, with music and foley.
+([arXiv 2612.31314](https://arxiv.org/abs/2612.31314)). Vertical, 1080 × 1920, narrated and captioned, over a quiet lo-fi instrumental made for the film.
 The collage style is inspired by Artful Being's film on Boolean logic for BBC Ideas and the Royal Society. Every image here is original.
 The narrator is a synthetic voice: [Piper](https://huggingface.co/rhasspy/piper-voices) "Cori", British English, trained on public-domain LibriVox recordings.
 
@@ -22,7 +22,8 @@ The narrator is a synthetic voice: [Piper](https://huggingface.co/rhasspy/piper-
 | **Cut** | A running order of scenes. The long cut borrows nine scenes from the short one | `SHORT`, `LONG` |
 | **Take** | One reading of one line. Several are recorded, and a speech recogniser keeps the clearest. Filed by its text, so both cuts share a line's reading | `sound/narrate.py` |
 | **Hold** | A pause in the picture that lets the narrator finish a line without rushing | `holds` in `film/scenes.js` |
-| **Cue** | A sound event emitted by a gesture, so picture and foley cannot drift apart | `film/shoot.js … cues` → `sound/score.py` |
+| **Cue** | A sound event emitted by a gesture, so picture and foley cannot drift apart | `film/shoot.js … cues` → `sound/lofi.py` |
+| **Hush** | A moment where the band holds its breath, asked for by a scene | `hush` in the scenes → `sound/lofi.py` |
 
 ## What is checked, and what is only claimed
 
@@ -60,7 +61,7 @@ python evidence/ising_dos.py $W/dos3.npy && python evidence/evidence.py $W/dos3.
 for s in rows pressure fade pull zoom merge; do python evidence/evidence_long.py $s $W/dos3.npy $W/evidence.json; done
 python evidence/shadows.py $W/dos3.npy $W/evidence.json && python evidence/knot.py $W/evidence.json
 EVIDENCE=$W/evidence.json python props/render_props.py $W/props && python props/cut.py $W/props $W/cut          # create both folders first
-node film/shoot.js $W $W cues && python sound/score.py $W/cues.json $W/evidence.json $W/score.wav
+node film/shoot.js $W $W cues && python sound/lofi.py $W/cues.json $W/score.wav
 python sound/narrate.py record $W/cues.json $W/cori.onnx $W/takes && python sound/narrate.py mix $W/cues.json $W/score.wav $W/takes $W/narrated.wav
 for w in 0 1 2 3; do node film/shoot.js $W $W/frames film $w 4 & done; wait
 ffmpeg -framerate 12 -i $W/frames/f%05d.jpg -i $W/narrated.wav -r 24 -c:v libx264 -crf 23 -pix_fmt yuv420p -af loudnorm=I=-15:TP=-1.2 -c:a aac out.mp4
