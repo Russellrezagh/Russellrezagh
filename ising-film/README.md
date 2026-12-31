@@ -12,18 +12,20 @@ The narrator is a synthetic voice: [Piper](https://huggingface.co/rhasspy/piper-
 
 ## The domain
 
+Everything a film needs whatever its subject (paper, scissors, camera, band, narrator) lives in [`paper-studio`](../paper-studio). This folder holds only what is about the Ising model.
+
 | Concept | Meaning | Lives in |
 |---|---|---|
 | **Evidence** | Computed numbers. A scene may show no simulation, zero or integer that isn't in here | `evidence/` |
 | **Prop** | An object modelled, lit and photographed in black and white | `props/render_props.py` |
-| **Material** | `Paper`, `Cutout`, `Clipping`, `Formula`, `Ink`, `Strip`, `StampMark`, `Caption` | `props/cut.py`, `film/materials.js` |
-| **Gesture** | `paste`, `slide`, `boil`: how a hand moves a material, at 12 frames a second | `film/materials.js` |
+| **Material** | `Paper`, `Cutout`, `Clipping`, `Formula`, `Ink`, `Strip`, `StampMark`, `Caption` | `paper-studio/scissors.py`, `paper-studio/materials.js` |
+| **Gesture** | `paste`, `slide`, `boil`: how a hand moves a material, at 12 frames a second | `paper-studio/materials.js` |
 | **Scene** | Captions, plus what the hand does on each beat | `film/scenes.js`, `film/long.js` |
 | **Cut** | A running order of scenes. The long cut borrows nine scenes from the short one | `SHORT`, `LONG` |
-| **Take** | One reading of one line. Several are recorded, and a speech recogniser keeps the clearest. Filed by its text, so both cuts share a line's reading | `sound/narrate.py` |
+| **Take** | One reading of one line. Several are recorded, and a speech recogniser keeps the clearest. Filed by its text, so both cuts share a line's reading | `paper-studio/narrate.py` |
 | **Hold** | A pause in the picture that lets the narrator finish a line without rushing | `holds` in `film/scenes.js` |
-| **Cue** | A sound event emitted by a gesture, so picture and foley cannot drift apart | `film/shoot.js … cues` → `sound/lofi.py` |
-| **Hush** | A moment where the band holds its breath, asked for by a scene | `hush` in the scenes → `sound/lofi.py` |
+| **Cue** | A sound event emitted by a gesture, so picture and foley cannot drift apart | `paper-studio/shoot.js … cues` → `paper-studio/lofi.py` |
+| **Hush** | A moment where the band holds its breath, asked for by a scene | `hush` in the scenes → `paper-studio/lofi.py` |
 
 ## What is checked, and what is only claimed
 
@@ -53,7 +55,7 @@ Only in the long cut:
 ## Rebuild
 
 Needs Python 3.13 (`bpy numpy scipy numba mpmath sympy scikit-image pillow piper-tts faster-whisper`), the `en_GB-cori-high` voice and its `.json`, Node with Playwright, ffmpeg, and the `@fontsource`
-packages named in `film/index.html` installed under `$W/fonts`. `$W` is any working folder.
+packages named in `../paper-studio/stage.html` installed under `$W/fonts`. `$W` is any working folder.
 
 ```sh
 python evidence/ising_dos.py $W/dos3.npy && python evidence/evidence.py $W/dos3.npy $W/evidence.json && python evidence/pal_check.py
@@ -61,8 +63,9 @@ python evidence/ising_dos.py $W/dos3.npy && python evidence/evidence.py $W/dos3.
 for s in rows pressure fade pull zoom merge; do python evidence/evidence_long.py $s $W/dos3.npy $W/evidence.json; done
 python evidence/shadows.py $W/dos3.npy $W/evidence.json && python evidence/knot.py $W/evidence.json
 EVIDENCE=$W/evidence.json python props/render_props.py $W/props && python props/cut.py $W/props $W/cut          # create both folders first
-node film/shoot.js $W $W cues && python sound/lofi.py $W/cues.json $W/score.wav
-python sound/narrate.py record $W/cues.json $W/cori.onnx $W/takes && python sound/narrate.py mix $W/cues.json $W/score.wav $W/takes $W/narrated.wav
-for w in 0 1 2 3; do node film/shoot.js $W $W/frames film $w 4 & done; wait
+export FILM=$PWD/film STUDIO=$PWD/../paper-studio
+node $STUDIO/shoot.js $W $W cues && python $STUDIO/lofi.py $W/cues.json $W/score.wav
+python $STUDIO/narrate.py record $W/cues.json $W/cori.onnx $W/takes && python $STUDIO/narrate.py mix $W/cues.json $W/score.wav $W/takes $W/narrated.wav
+for w in 0 1 2 3; do node $STUDIO/shoot.js $W $W/frames film $w 4 & done; wait
 ffmpeg -framerate 12 -i $W/frames/f%05d.jpg -i $W/narrated.wav -r 24 -c:v libx264 -crf 23 -pix_fmt yuv420p -af loudnorm=I=-15:TP=-1.2 -c:a aac out.mp4
 ```

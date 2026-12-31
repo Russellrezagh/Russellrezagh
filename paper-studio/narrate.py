@@ -9,7 +9,7 @@ from scipy.signal import butter, sosfilt, resample_poly
 SR = 48000; GAP = .22                                  # least silence between two lines
 
 # Captions are written to be read; these are the few that must be written differently to be spoken.
-SAY = {'1925': 'nineteen twenty-five', '1944': 'nineteen forty-four', '1952': 'nineteen fifty-two', '2026': 'twenty twenty-six', '82': 'Eighty-two', '34': 'thirty-four', '27 magnets give 27': 'Twenty-seven magnets give twenty-seven', '27': 'twenty-seven', '24': 'twenty-four', '134 million': 'A hundred and thirty-four million', 'Galois': '[[ ɡælˈwɑː ]]', 'Ising': '[[ ˈiːzɪŋ ]]', 'Onsager': '[[ ˈɒnsɑːɡə ]]', 'All magnets are': '[[ ˈɔːl ]] magnets [[ ˈɑː ]]'}   # double brackets hold IPA
+SAY = {}                                               # filled from the film's own lexicon, by way of the cue sheet. Double brackets hold IPA
 def spoken(c):
     c = c.replace('\n', ' ').replace('’', "'").replace('“', '').replace('”', '')
     for k, v in SAY.items(): c = re.sub(rf'\b{k}\b', v, c)
@@ -31,7 +31,7 @@ def tidy(sr, x):                                       # resample, trim the sile
     x = x[max(0, on[0] - 2400):on[-1] + 4800]; n = 480; x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); return x
 
 NUM = {'82': 'eighty two', '100': 'a hundred', '1925': 'nineteen twenty five', '1944': 'nineteen forty four', '1952': 'nineteen fifty two', '2026': 'twenty twenty six', '34': 'thirty four', '27': 'twenty seven', '24': 'twenty four', '22': 'twenty two', '1': 'one', '2': 'two', '3': 'three', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', 'naught': 'nought', 'tee': 't', 'tea': 't', 'queue': 'q', 'cue': 'q', 'neighbors': 'neighbours'}
-NAMES = {'ising', 'lars', 'onsager', 'galois'}                    # a small recogniser cannot be expected to know these
+NAMES = set()                                          # names a small recogniser cannot be expected to know
 def plain(s): return [w for q in re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('’', "'").replace('\n', ' ')).split() for w in NUM.get(q, q).split()]
 def listener():
     from faster_whisper import WhisperModel
@@ -63,7 +63,7 @@ def follow(e, att, rel, hop=48):                       # envelope follower at 1 
     return np.interp(np.arange(len(e)), np.arange(len(q)) * hop, y)
 
 if __name__ == '__main__':
-    C = json.load(open(sys.argv[2])); caps = C['captions']
+    C = json.load(open(sys.argv[2])); caps = C['captions']; SAY.update(C.get('say', {})); NAMES.update(C.get('names', []))
     if sys.argv[1] == 'record':
         os.makedirs(sys.argv[4], exist_ok=True); me, of = map(int, sys.argv[5:7]) if len(sys.argv) > 6 else (0, 1); record(caps, C['total'], piper(sys.argv[3]), listener(), sys.argv[4], me, of); sys.exit()
     band, foley = (wavfile.read(sys.argv[3].replace('.wav', f'.{s}.wav'))[1].astype(float) / 32768 for s in ('band', 'foley'))

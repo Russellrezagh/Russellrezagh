@@ -1,0 +1,59 @@
+{
+ "scripts": [
+  "scenes.js",
+  "long.js"
+ ],
+ "cuts": {
+  "default": "SHORT",
+  "short": "SHORT",
+  "long": "LONG"
+ },
+ "stocks": [
+  "grey",
+  "cream",
+  "book",
+  "white"
+ ],
+ "cutouts": [
+  "magnet",
+  "magnet_cold",
+  "clip",
+  "cupcake",
+  "kettle",
+  "glass",
+  "stamp",
+  "line",
+  "sheet",
+  "cube",
+  "cube_blue",
+  "cube_pink",
+  "icing",
+  "beam",
+  "post",
+  "pan",
+  "knot",
+  "knot_pink"
+ ],
+ "say": {
+  "1925": "nineteen twenty-five",
+  "1944": "nineteen forty-four",
+  "1952": "nineteen fifty-two",
+  "2026": "twenty twenty-six",
+  "82": "Eighty-two",
+  "34": "thirty-four",
+  "27 magnets give 27": "Twenty-seven magnets give twenty-seven",
+  "27": "twenty-seven",
+  "24": "twenty-four",
+  "134 million": "A hundred and thirty-four million",
+  "Galois": "[[ ɡælˈwɑː ]]",
+  "Ising": "[[ ˈiːzɪŋ ]]",
+  "Onsager": "[[ ˈɒnsɑːɡə ]]",
+  "All magnets are": "[[ ˈɔːl ]] magnets [[ ˈɑː ]]"
+ },
+ "names": [
+  "ising",
+  "lars",
+  "onsager",
+  "galois"
+ ]
+}
