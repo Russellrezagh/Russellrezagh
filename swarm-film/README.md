@@ -2,7 +2,7 @@
 
 A narrated paper-collage film about how a crowd of AI agents should talk to one another. It retells Letta's
 ["Studying Swarm Architectures"](https://www.letta.com/blog/studying-swarm-architectures/) (29 December 2026) as a story.
-Vertical, 1080 × 1920, captioned, over a quiet lo-fi instrumental made for the film.
+5:38, vertical, 1080 × 1920, captioned, over a quiet lo-fi instrumental made for the film.
 
 [**Watch**](the-noticeboard-on-the-wall.mp4) · [script](the-noticeboard-on-the-wall.srt)
 
