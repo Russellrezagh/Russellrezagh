@@ -1,0 +1,156 @@
+1
+00:00:00,700 --> 00:00:03,265
+The next step depends on the one before.
+
+2
+00:00:03,600 --> 00:00:05,632
+That can mean two different things.
+
+3
+00:00:05,967 --> 00:00:08,045
+And only one of them breaks a recipe.
+
+4
+00:00:09,333 --> 00:00:10,944
+Think of a step as a machine.
+
+5
+00:00:11,283 --> 00:00:15,335
+Something goes in, one job is done, and something comes out.
+
+6
+00:00:16,533 --> 00:00:18,116
+Say you are looking for a flat.
+
+7
+00:00:18,450 --> 00:00:23,558
+Here is every machine you need: collect, read, drop, score, and rank.
+
+8
+00:00:24,050 --> 00:00:26,983
+Notice that they are all on the table before we start.
+
+9
+00:00:27,716 --> 00:00:31,478
+Now, run it. Thirty flats come out of the first machine.
+
+10
+00:00:31,816 --> 00:00:34,902
+Each one is read. The expensive ones drop out.
+
+11
+00:00:35,366 --> 00:00:39,174
+The rest get a score, and the best five rise to the top.
+
+12
+00:00:40,766 --> 00:00:44,917
+Every machine had to wait for the one before it. That is a dependency.
+
+13
+00:00:45,616 --> 00:00:49,099
+But run it again, with different flats. And again.
+
+14
+00:00:49,283 --> 00:00:51,644
+The dots change. The machines do not.
+
+15
+00:00:51,983 --> 00:00:55,463
+In symbols: a new result is a job, done to the old result.
+
+16
+00:00:55,800 --> 00:00:59,780
+And the job was fixed before we began. That is why you can write a recipe.
+
+17
+00:01:01,267 --> 00:01:04,492
+Now, a leak. Step one: look under the sink.
+
+18
+00:01:04,834 --> 00:01:06,120
+What is step two?
+
+19
+00:01:06,817 --> 00:01:08,686
+If it is wet, you check the pipe.
+
+20
+00:01:09,584 --> 00:01:11,743
+If it is dry, you check the wall.
+
+21
+00:01:12,634 --> 00:01:15,862
+And if next door is wet too, you call the landlord.
+
+22
+00:01:16,550 --> 00:01:20,648
+The result did not just feed the next machine. It chose the machine.
+
+23
+00:01:21,134 --> 00:01:24,431
+In symbols: now the job itself depends on the result.
+
+24
+00:01:26,317 --> 00:01:28,636
+Could you write out every path in advance?
+
+25
+00:01:28,984 --> 00:01:33,849
+With three possible results each time, that is three, then nine, then twenty-seven,
+
+26
+00:01:34,100 --> 00:01:37,313
+then eighty-one, then two hundred and forty-three.
+
+27
+00:01:38,100 --> 00:01:40,755
+And in the end, you only walk one of them.
+
+28
+00:01:42,550 --> 00:01:47,066
+So who should walk it? If there is a single trail, one good worker is enough.
+
+29
+00:01:47,950 --> 00:01:51,669
+But send in several at once, and something new happens.
+
+30
+00:01:52,017 --> 00:01:54,374
+One of them finds that this whole branch is dead.
+
+31
+00:01:54,717 --> 00:01:58,409
+If nobody hears about it, the others waste their time in there.
+
+32
+00:01:59,700 --> 00:02:03,465
+Pin it on a noticeboard, and the branch goes dark for everyone.
+
+33
+00:02:05,150 --> 00:02:10,004
+So, two questions. Can I name every step now? Then write a recipe.
+
+34
+00:02:10,517 --> 00:02:16,984
+If not, are several people searching, with finds that change each other's plans? Then put up a noticeboard.
+
+35
+00:02:17,500 --> 00:02:19,488
+Otherwise, one good worker.
+
+36
+00:02:21,500 --> 00:02:26,376
+Try it. Twelve chapters to translate, and then one person makes the wording match.
+
+37
+00:02:26,717 --> 00:02:28,459
+Pause here, if you like.
+
+38
+00:02:31,950 --> 00:02:37,733
+You can name both steps, so it is a recipe. Twelve at once, and then one, who waits.
+
+39
+00:02:39,833 --> 00:02:45,057
+Needing a result is fine. It is when the result writes the next step that you need something else.
+
