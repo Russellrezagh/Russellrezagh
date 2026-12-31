@@ -1,0 +1,133 @@
+{
+ "desk": [
+  "Here is a brilliant worker,\nat one small desk.",
+  "An AI agent has a desk too.\nWe call it context.",
+  "As it fills, old attempts\nbegin to steer every new idea.",
+  "So bring in more desks:\nseveral workers, one shared goal.",
+  "We call that a swarm."
+ ],
+ "question": [
+  "At Letta, a company\nthat builds AI agents,",
+  "a lead and four workers more\nthan doubled one agent’s result.",
+  "But what one desk knows,\nthe next desk does not.",
+  "So who should be allowed\nto talk to whom?",
+  "They tested three answers.\nEach had a lead and workers.",
+  "What differed, above all,\nwas the talking."
+ ],
+ "rooms": [
+  "In the first, every worker\nsits in a separate room.",
+  "The lead slips a job under each door.",
+  "Reports come back the same\nway, only to the lead.",
+  "If room two needs\nwhat room three has found,",
+  "it waits for the lead to pass it on.",
+  "They call this one the Metaharness."
+ ],
+ "recipe": [
+  "In the second, the lead\nwrites a recipe, in code.",
+  "Do these jobs side by side.\nCheck them. Combine them.",
+  "Temporary workers arrive,\ndo one step, and leave.",
+  "News travels only where\nthe recipe sends it.",
+  "This one is called Dynamic Workflows."
+ ],
+ "board": [
+  "In the third, there is a\nnoticeboard on the wall.",
+  "Workers pin up what they\nfind, when they find it.",
+  "Anyone can read it.\nAnyone can answer.",
+  "There is still a lead,\nbut news needs no permission.",
+  "This is the Message Board."
+ ],
+ "engine": [
+  "Now, a test. Make an\nengine run faster.",
+  "The engine is the software an\nAI uses to write its words.",
+  "Each swarm got six hours\nand eight powerful chips.",
+  "They could rewrite the engine,",
+  "but not touch the AI model inside it."
+ ],
+ "result": [
+  "Keep the same AI, Claude Opus.\nChange only the swarm.",
+  "Separate rooms: about\nthirteen per cent faster.",
+  "The recipe: about thirty-three.",
+  "The noticeboard: forty-two.",
+  "Same mind, same clock, more\nthan three times the gain."
+ ],
+ "seconds": [
+  "A clue lies in the\nmessages they sent.",
+  "One worker pitched an\nidea to a teammate.",
+  "Thirty-seven seconds\nlater, the reply:",
+  "that piece of code never even runs.",
+  "Another idea got its\nanswer in nine seconds:",
+  "already done, a different way."
+ ],
+ "relay": [
+  "Then a worker saw a fault\nthat was not its job.",
+  "Up went a note. A second\nworker wrote the repair.",
+  "A third checked it,\ncaught a hidden bug,",
+  "and sent the fix\nthirty-six seconds later,",
+  "before the mistake could\nwaste time on the chips."
+ ],
+ "queue": [
+  "In separate rooms, every such\nnote goes through the lead.",
+  "Suppose each report takes\none minute to read,",
+  "and each worker sends\none every eight minutes.",
+  "With four workers, the lead\nis free half the time.",
+  "With twelve, the pile grows\nby thirty reports an hour."
+ ],
+ "compound": [
+  "And late news costs more\nthan you would think.",
+  "Here is our own toy model:\nfour workers, six hours.",
+  "Each find makes the next\none a little likelier.",
+  "Never share, and they\nmake about four finds.",
+  "Share every two hours: eight.\nShare at once: fourteen.",
+  "Letta’s noticeboard pulled\nahead over time, too."
+ ],
+ "notebook": [
+  "The second test was about memory.",
+  "A swarm has one hour to\nread records of past work,",
+  "and boil them down into a notebook.",
+  "Then a newcomer takes the\nnotebook and tries new jobs.",
+  "A good notebook means\nmore jobs passed."
+ ],
+ "twist": [
+  "And here, a twist. With\nGemini, the recipe won:",
+  "thirty passes out of forty-five.\nThe board had twenty-six.",
+  "But GPT Astra’s recipe left\nsome of the records out.",
+  "It scored fourteen.\nThe board, twenty-five.",
+  "When all hangs on one recipe,\none slip spoils the meal."
+ ],
+ "score": [
+  "So, two tests, three AI\nmodels: six contests.",
+  "The separate rooms came\nlast in every one.",
+  "On average, the noticeboard\nwon both tests.",
+  "The recipe could win,\nif the lead wrote it well."
+ ],
+ "price": [
+  "But talk is not free.",
+  "If eight workers each\npin up one note,",
+  "and each reads all the others,\nthat is fifty-six readings.",
+  "Each one costs money,\nand covers a little more desk.",
+  "On long jobs, the board can\ncost significantly more.",
+  "A recipe, at least, lets\nthe lead plan the bill."
+ ],
+ "strong": [
+  "And who gains most from\na swarm? The strong.",
+  "A small AI went from about\nseven per cent to eleven.",
+  "A leading one went from\nfourteen to thirty-four.",
+  "Using help well is a\nskill, and a hard one."
+ ],
+ "limits": [
+  "Hold all this lightly.",
+  "It is one lab, two tests,\nand a few runs of each.",
+  "It compared three separate\ntools, one of them its own,",
+  "so talk may not be all that changed.",
+  "Another team found that\nhow work is organised",
+  "often matters more than\nhow richly workers talk."
+ ],
+ "ending": [
+  "So, what should we keep?",
+  "Not that leads are useless.\nEvery swarm here had one.",
+  "Only this: a find behind a\nclosed door helps one desk.",
+  "When a clever team is stuck,\ndon’t just look at the people.",
+  "Look at the wall.",
+  "Is there anywhere to pin a note?"
+ ]
+}

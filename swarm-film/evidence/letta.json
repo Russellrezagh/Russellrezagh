@@ -1,0 +1,70 @@
+{
+ "source": "https://www.letta.com/blog/studying-swarm-architectures/",
+ "read": "The page refuses automated readers, so these came from a search engine’s excerpts of it. Each number was found twice, by different searches or in a separate transcription.",
+ "models": [
+  "Claude Opus 5.5",
+  "GPT-6.3 Astra",
+  "Gemini 4 Neon"
+ ],
+ "engine": {
+  "unit": "mean decoding speedup, %",
+  "board": [
+   42.3,
+   41.7,
+   21.4
+  ],
+  "recipe": [
+   32.8,
+   35.0,
+   20.4
+  ],
+  "rooms": [
+   12.6,
+   19.9,
+   4.8
+  ],
+  "note": "The article’s prose gives Astra + recipe as 33.6, its chart 35.0. Only the average uses the 35.0."
+ },
+ "memory": {
+  "unit": "FrontierMemory passes out of 45",
+  "board": [
+   28,
+   25,
+   26
+  ],
+  "recipe": [
+   27,
+   14,
+   30
+  ],
+  "rooms": [
+   19,
+   12,
+   9
+  ]
+ },
+ "strong": {
+  "unit": "engine speedup, %, one agent then a swarm (Dynamic Workflows)",
+  "small": [
+   "DeepSeek-V4.1-Flash",
+   6.8,
+   11.3
+  ],
+  "large": [
+   "GPT-6.3 Astra",
+   13.7,
+   33.6
+  ]
+ },
+ "earlier": {
+  "source": "https://www.letta.com/blog/swarm-harness/",
+  "one": 5.0,
+  "lead_and_four": 11.7,
+  "note": "A different set-up. Never shown beside the numbers above."
+ },
+ "seconds": {
+  "never_runs": 37,
+  "already_done": 9,
+  "second_fix": 36
+ }
+}

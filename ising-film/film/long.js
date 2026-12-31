@@ -1,19 +1,10 @@
 // THE LONG CUT. The same story, but this time every idea is worked through on the table: what a quarrel costs, why shape matters,
 // where the zeros live, and how the paper's whole numbers fall out of the circle. Borrows scenes from the short cut.
 const Q = T => Math.exp(-2 / T), CRIT = 4.51152326;          // what one quarrel multiplies the odds by, at temperature T (units of J/k)
-const fresh = (key, stock) => sprite(key, W + 60, H + 60, x => x.drawImage(IMG[stock], 0, 0, W + 60, H + 60), 2);
-const step = (t, times) => times.findLastIndex(a => t >= a);
 const quarrels = (b, n) => { let q = 0; for (let i = 0; i < n * n; i++) { if (i % n < n - 1 && b[i] !== b[i + 1]) q++; if (i < n * n - n && b[i] !== b[i + n]) q++; } return q; };
 const Mini = (b, n, s) => sprite(`mini:${b}:${n}:${s}`, n * s + 12, b.length / n * s + 12, (x, r) => { const h = b.length / n * s + 12; fillPaper(x, r, rectPts(r, n * s + 12, h, 5), COL.white, n * s + 12, h); [...b].forEach((c, i) => { x.save(); x.translate(6 + i % n * s, 6 + Math.floor(i / n) * s); arrowTile(x, r, s - 2, c === '1' ? 'pink' : 'blue', c === '1' ? 1 : -1); x.restore(); }); });
 const messy = (k, n = 3) => { const r = rng('mess' + k); return Array.from({ length: n * n }, () => r() < .5 ? '1' : '0').join(''); };
 const Sigma = s => sprite(`sigma:${s}`, s * .82 | 0, s, (x, r) => { const w = s * .82; fillPaper(x, r, rectPts(r, w, s, s * .06), COL.white, w, s); x.filter = 'url(#press)'; x.fillStyle = COL.ink; trace(x, [[.12,.1],[.86,.1],[.88,.32],[.8,.32],[.7,.18],[.36,.18],[.62,.49],[.34,.83],[.72,.83],[.83,.67],[.9,.67],[.87,.92],[.12,.92],[.12,.86],[.42,.51],[.12,.16]].map(([a, b]) => [a * w, b * s])); x.fill(); x.filter = 'none'; }, 1);
-function line(list, y, at, gap, o = {}) {                   // like words(), but for ready-made pieces: formulae, sums, tiles
-  const sp = o.sp ?? 12, ws = list.map(s => s.width - 52), z = Math.min(1, (o.max || 980) / (ws.reduce((a, b) => a + b + sp, -sp))), r = rng('ln' + y + list.length); let x = (o.cx || W / 2) - z * ws.reduce((a, b) => a + b + sp, -sp) / 2;
-  return list.map((s, i) => { const w = ws[i] * z, cx = x + w / 2; put(s, cx, y + (r() - .5) * 10, { ...o, s: z, at: at + i * gap, r: (r() - .5) * 5 }); x += w + sp * z; return cx; });
-}
-const F = (s, z, bg) => Formula(s, z, { bg });
-const plot = (x0, x1, y0, y1, X0, X1, Y0, Y1) => (x, y) => [lerp(X0, X1, (x - x0) / (x1 - x0)), lerp(Y0, Y1, (y - y0) / (y1 - y0))];
-const dot = (x, y, color, at, s = 26, o = {}) => put(sprite(`dot:${color}:${s}`, s, s, (c, r) => fillPaper(c, r, ovalPts(r, s, s, 9), COL[color], s, s), .7), x, y, { at, mute: 1, boil: 0, ...o });
 
 function borrow(name, o = {}) { const base = SHORT.find(s => s.name === name), f = o.figs || null; return { ...base, ...o, t0: 0, holds: o.holds || base.holds, draw(t) { FIGS = f; base.draw.call(this, t); FIGS = null; } }; }
 

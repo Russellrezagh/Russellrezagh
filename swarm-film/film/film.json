@@ -1,0 +1,53 @@
+{
+ "scripts": [
+  "world.js",
+  "scenes.js"
+ ],
+ "cuts": {
+  "default": "SWARM"
+ },
+ "stocks": [
+  "grey",
+  "cream",
+  "book",
+  "white"
+ ],
+ "cutouts": [
+  "typewriter",
+  "typewriter_green",
+  "hat",
+  "telephone",
+  "frame",
+  "coins",
+  "stopwatch",
+  "lamp",
+  "engine",
+  "wheel",
+  "cog",
+  "lens",
+  "pin",
+  "scissors",
+  "books"
+ ],
+ "say": {
+  "Letta's": "[[ˈlɛtəz]]",
+  "Letta": "[[ˈlɛtə]]",
+  "AI": "A.I.",
+  "Metaharness": "meta harness",
+  "noticeboard": "notice board",
+  "GPT": "G.P.T."
+ },
+ "names": [
+  "letta",
+  "metaharness",
+  "meta",
+  "harness",
+  "astra",
+  "gpt",
+  "gemini",
+  "claude",
+  "opus",
+  "noticeboard",
+  "noticeboards"
+ ]
+}

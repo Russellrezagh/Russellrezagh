@@ -5,7 +5,7 @@ import sys, json, numpy as np
 from functools import lru_cache
 from scipy.signal import butter, sosfilt, sosfiltfilt, fftconvolve
 from scipy.io import wavfile
-SR = 48000; C = json.load(open(sys.argv[1])); TOTAL = C['total']; N = int((TOTAL + .5) * SR); rng = np.random.default_rng(int(sys.argv[3]) if len(sys.argv) > 3 else 7)
+SR = 48000; C = json.load(open(sys.argv[1])); TOTAL = C['total']; N = int((TOTAL + .5) * SR); SEED = int(sys.argv[3]) if len(sys.argv) > 3 else 7; rng = np.random.default_rng(SEED)
 BPM = 74; BEAT = 60 / BPM; BAR = 4 * BEAT; SWING = .17                       # how late the off-beat sixteenths fall, in sixteenths
 f0 = lambda m: 440 * 2 ** ((m - 69) / 12); T = lambda d: np.arange(int(d * SR)) / SR
 def filt(x, lo=None, hi=None, order=2, axis=0): return sosfilt(butter(order, *(([lo, hi], 'band') if lo and hi else (lo, 'high') if lo else (hi, 'low')), fs=SR, output='sos'), x, axis=axis)
@@ -38,6 +38,7 @@ TUNES = {id(A): [[(1.5, 76, 1), (2.5, 74, .8), (3.25, 72, .9), (6.5, 71, .8), (7
          id(B): [[(1, 71, .9), (2.5, 72, .9), (3.5, 76, .8), (6, 72, .8), (7.5, 69, .8), (9.5, 71, .9), (10.5, 74, .9), (13.5, 72, .8), (14.5, 69, .7)]], id(D): [[(1.5, 69, .8), (2.5, 72, .9), (5.5, 71, .9), (6.5, 69, .7), (9, 67, .9), (10.5, 71, .8), (13, 72, .9), (15, 74, .7)]]}
 FORM = [A, A, B, A, D, D, B, A]                                               # four bars each
 KEYS = [0, 0, 0, 0, 3, 3, 3, 3, -2, -2, -2, -2, 0, 0, 0, 0]                   # drifts to a new key every four phrases or so
+FORM = FORM[(SEED - 7) % 8:] + FORM[:(SEED - 7) % 8]; KEYS = [k + (SEED - 7) % 5 for k in KEYS]        # another seed, another tune by the same band
 #         drums tune arp pad    who plays in each phrase; the first is the band waking up
 LAYERS = [(0,0,0,1), (1,0,0,1), (1,1,0,1), (1,0,1,1), (1,1,0,1), (0,0,1,1), (1,0,0,1), (1,1,1,1)]
 

@@ -32,7 +32,9 @@ def tidy(sr, x):                                       # resample, trim the sile
 
 NUM = {'82': 'eighty two', '100': 'a hundred', '1925': 'nineteen twenty five', '1944': 'nineteen forty four', '1952': 'nineteen fifty two', '2026': 'twenty twenty six', '34': 'thirty four', '27': 'twenty seven', '24': 'twenty four', '22': 'twenty two', '1': 'one', '2': 'two', '3': 'three', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', 'naught': 'nought', 'tee': 't', 'tea': 't', 'queue': 'q', 'cue': 'q', 'neighbors': 'neighbours'}
 NAMES = set()                                          # names a small recogniser cannot be expected to know
-def plain(s): return [w for q in re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('’', "'").replace('\n', ' ')).split() for w in NUM.get(q, q).split()]
+ONES, TENS = 'nought one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(), ' ten twenty thirty forty fifty sixty seventy eighty ninety'.split(' ')
+def number(q): n = int(q) if q.isdigit() and len(q) < 3 else None; return q if n is None else ONES[n] if n < 20 else (TENS[n // 10] + (' ' + ONES[n % 10] if n % 10 else ''))
+def plain(s): return [w for q in re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('’', "'").replace('%', ' per cent ').replace('\n', ' ')).split() for w in NUM.get(q, number(q)).split()]
 def listener():
     from faster_whisper import WhisperModel
     m = WhisperModel('base.en', device='cpu', compute_type='int8', cpu_threads=2)

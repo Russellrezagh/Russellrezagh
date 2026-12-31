@@ -98,3 +98,14 @@ function Caption(txt) {
   g.fillStyle = 'rgba(56,53,50,.93)'; g.fillRect(W/2 - w/2, y, w, h); g.fillStyle = '#fff'; g.textAlign = 'center'; lines.forEach((l, i) => g.fillText(l, W/2, y + 8 + lh * i + 47));
 }
 const stock = name => g.drawImage(IMG['stock_' + name], 0, 0, W, H);
+
+// SHORTHANDS ----------------------------------------------------------------------------------------------------------
+const fresh = (key, stock) => sprite(key, W + 60, H + 60, x => x.drawImage(IMG[stock], 0, 0, W + 60, H + 60), 2);
+const step = (t, times) => times.findLastIndex(a => t >= a);
+function line(list, y, at, gap, o = {}) {                   // like words(), but for ready-made pieces: formulae, sums, tiles
+  const sp = o.sp ?? 12, ws = list.map(s => s.width - 52), z = Math.min(1, (o.max || 980) / (ws.reduce((a, b) => a + b + sp, -sp))), r = rng('ln' + y + list.length); let x = (o.cx || W / 2) - z * ws.reduce((a, b) => a + b + sp, -sp) / 2;
+  return list.map((s, i) => { const w = ws[i] * z, cx = x + w / 2; put(s, cx, y + (r() - .5) * 10, { ...o, s: z, at: at + i * gap, r: (r() - .5) * 5 }); x += w + sp * z; return cx; });
+}
+const F = (s, z, bg) => Formula(s, z, { bg });
+const plot = (x0, x1, y0, y1, X0, X1, Y0, Y1) => (x, y) => [lerp(X0, X1, (x - x0) / (x1 - x0)), lerp(Y0, Y1, (y - y0) / (y1 - y0))];
+const dot = (x, y, color, at, s = 26, o = {}) => put(sprite(`dot:${color}:${s}`, s, s, (c, r) => fillPaper(c, r, ovalPts(r, s, s, 9), COL[color], s, s), .7), x, y, { at, mute: 1, boil: 0, ...o });

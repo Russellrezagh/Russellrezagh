@@ -1,0 +1,454 @@
+1
+00:00:00,400 --> 00:00:03,610
+Here is a brilliant worker,
+at one small desk.
+
+2
+00:00:03,670 --> 00:00:07,710
+An AI agent has a desk too.
+We call it context.
+
+3
+00:00:07,770 --> 00:00:12,180
+As it fills, old attempts
+begin to steer every new idea.
+
+4
+00:00:12,240 --> 00:00:16,090
+So bring in more desks:
+several workers, one shared goal.
+
+5
+00:00:16,780 --> 00:00:18,380
+We call that a swarm.
+
+6
+00:00:23,570 --> 00:00:26,470
+At Letta, a company
+that builds AI agents,
+
+7
+00:00:26,530 --> 00:00:30,300
+a lead and four workers more
+than doubled one agent’s result.
+
+8
+00:00:30,590 --> 00:00:34,480
+But what one desk knows,
+the next desk does not.
+
+9
+00:00:34,540 --> 00:00:36,760
+So who should be allowed
+to talk to whom?
+
+10
+00:00:36,820 --> 00:00:40,610
+They tested three answers.
+Each had a lead and workers.
+
+11
+00:00:40,680 --> 00:00:43,820
+What differed, above all,
+was the talking.
+
+12
+00:00:44,730 --> 00:00:47,920
+In the first, every worker
+sits in a separate room.
+
+13
+00:00:47,990 --> 00:00:50,420
+The lead slips a job under each door.
+
+14
+00:00:50,480 --> 00:00:53,790
+Reports come back the same
+way, only to the lead.
+
+15
+00:00:53,850 --> 00:00:56,820
+If room two needs
+what room three has found,
+
+16
+00:00:56,880 --> 00:00:59,300
+it waits for the lead to pass it on.
+
+17
+00:00:59,990 --> 00:01:02,020
+They call this one the Metaharness.
+
+18
+00:01:02,900 --> 00:01:06,370
+In the second, the lead
+writes a recipe, in code.
+
+19
+00:01:06,430 --> 00:01:10,320
+Do these jobs side by side.
+Check them. Combine them.
+
+20
+00:01:10,390 --> 00:01:13,990
+Temporary workers arrive,
+do one step, and leave.
+
+21
+00:01:14,050 --> 00:01:16,840
+News travels only where
+the recipe sends it.
+
+22
+00:01:17,120 --> 00:01:19,750
+This one is called Dynamic Workflows.
+
+23
+00:01:20,650 --> 00:01:23,810
+In the third, there is a
+noticeboard on the wall.
+
+24
+00:01:23,870 --> 00:01:27,130
+Workers pin up what they
+find, when they find it.
+
+25
+00:01:27,190 --> 00:01:30,260
+Anyone can read it.
+Anyone can answer.
+
+26
+00:01:30,650 --> 00:01:33,970
+There is still a lead,
+but news needs no permission.
+
+27
+00:01:34,040 --> 00:01:35,970
+This is the Message Board.
+
+28
+00:01:36,900 --> 00:01:40,660
+Now, a test. Make an
+engine run faster.
+
+29
+00:01:40,720 --> 00:01:44,580
+The engine is the software an
+AI uses to write its words.
+
+30
+00:01:44,640 --> 00:01:48,100
+Each swarm got six hours
+and eight powerful chips.
+
+31
+00:01:48,160 --> 00:01:50,080
+They could rewrite the engine,
+
+32
+00:01:50,140 --> 00:01:53,000
+but not touch the AI model inside it.
+
+33
+00:01:53,900 --> 00:01:57,790
+Keep the same AI, Claude Opus.
+Change only the swarm.
+
+34
+00:01:57,850 --> 00:02:00,920
+Separate rooms: about
+thirteen per cent faster.
+
+35
+00:02:00,980 --> 00:02:03,230
+The recipe: about thirty-three.
+
+36
+00:02:03,300 --> 00:02:05,340
+The noticeboard: forty-two.
+
+37
+00:02:05,720 --> 00:02:09,640
+Same mind, same clock, more
+than three times the gain.
+
+38
+00:02:11,320 --> 00:02:13,680
+A clue lies in the
+messages they sent.
+
+39
+00:02:15,560 --> 00:02:18,130
+One worker pitched an
+idea to a teammate.
+
+40
+00:02:18,190 --> 00:02:21,550
+Thirty-seven seconds
+later, the reply:
+
+41
+00:02:21,620 --> 00:02:24,120
+that piece of code never even runs.
+
+42
+00:02:24,180 --> 00:02:27,600
+Another idea got its
+answer in nine seconds:
+
+43
+00:02:27,660 --> 00:02:30,280
+already done, a different way.
+
+44
+00:02:31,400 --> 00:02:34,620
+Then a worker saw a fault
+that was not its job.
+
+45
+00:02:34,680 --> 00:02:38,390
+Up went a note. A second
+worker wrote the repair.
+
+46
+00:02:38,460 --> 00:02:41,360
+A third checked it,
+caught a hidden bug,
+
+47
+00:02:41,420 --> 00:02:44,300
+and sent the fix
+thirty-six seconds later,
+
+48
+00:02:44,360 --> 00:02:47,270
+before the mistake could
+waste time on the chips.
+
+49
+00:02:48,150 --> 00:02:51,750
+In separate rooms, every such
+note goes through the lead.
+
+50
+00:02:51,810 --> 00:02:54,670
+Suppose each report takes
+one minute to read,
+
+51
+00:02:54,730 --> 00:02:57,330
+and each worker sends
+one every eight minutes.
+
+52
+00:02:57,390 --> 00:03:00,840
+With four workers, the lead
+is free half the time.
+
+53
+00:03:01,130 --> 00:03:05,290
+With twelve, the pile grows
+by thirty reports an hour.
+
+54
+00:03:06,980 --> 00:03:09,500
+And late news costs more
+than you would think.
+
+55
+00:03:09,560 --> 00:03:13,530
+Here is our own toy model:
+four workers, six hours.
+
+56
+00:03:13,600 --> 00:03:16,220
+Each find makes the next
+one a little likelier.
+
+57
+00:03:16,280 --> 00:03:19,330
+Never share, and they
+make about four finds.
+
+58
+00:03:19,390 --> 00:03:23,200
+Share every two hours: eight.
+Share at once: fourteen.
+
+59
+00:03:23,690 --> 00:03:26,940
+Letta’s noticeboard pulled
+ahead over time, too.
+
+60
+00:03:28,230 --> 00:03:30,590
+The second test was about memory.
+
+61
+00:03:30,650 --> 00:03:33,890
+A swarm has one hour to
+read records of past work,
+
+62
+00:03:33,950 --> 00:03:36,450
+and boil them down into a notebook.
+
+63
+00:03:36,510 --> 00:03:40,040
+Then a newcomer takes the
+notebook and tries new jobs.
+
+64
+00:03:40,100 --> 00:03:42,590
+A good notebook means
+more jobs passed.
+
+65
+00:03:43,480 --> 00:03:47,960
+And here, a twist. With
+Gemini, the recipe won:
+
+66
+00:03:48,030 --> 00:03:52,240
+thirty passes out of forty-five.
+The board had twenty-six.
+
+67
+00:03:52,530 --> 00:03:57,590
+But GPT Astra’s recipe left
+some of the records out.
+
+68
+00:03:57,650 --> 00:04:01,330
+It scored fourteen.
+The board, twenty-five.
+
+69
+00:04:01,710 --> 00:04:05,440
+When all hangs on one recipe,
+one slip spoils the meal.
+
+70
+00:04:06,320 --> 00:04:10,750
+So, two tests, three AI
+models: six contests.
+
+71
+00:04:10,810 --> 00:04:13,640
+The separate rooms came
+last in every one.
+
+72
+00:04:14,030 --> 00:04:17,690
+On average, the noticeboard
+won both tests.
+
+73
+00:04:17,750 --> 00:04:20,760
+The recipe could win,
+if the lead wrote it well.
+
+74
+00:04:22,070 --> 00:04:24,040
+But talk is not free.
+
+75
+00:04:24,100 --> 00:04:26,570
+If eight workers each
+pin up one note,
+
+76
+00:04:26,630 --> 00:04:30,440
+and each reads all the others,
+that is fifty-six readings.
+
+77
+00:04:30,940 --> 00:04:34,160
+Each one costs money,
+and covers a little more desk.
+
+78
+00:04:34,220 --> 00:04:37,930
+On long jobs, the board can
+cost significantly more.
+
+79
+00:04:38,000 --> 00:04:41,470
+A recipe, at least, lets
+the lead plan the bill.
+
+80
+00:04:42,400 --> 00:04:45,450
+And who gains most from
+a swarm? The strong.
+
+81
+00:04:45,510 --> 00:04:48,450
+A small AI went from about
+seven per cent to eleven.
+
+82
+00:04:48,510 --> 00:04:51,260
+A leading one went from
+fourteen to thirty-four.
+
+83
+00:04:51,310 --> 00:04:54,420
+Using help well is a
+skill, and a hard one.
+
+84
+00:04:55,650 --> 00:04:57,610
+Hold all this lightly.
+
+85
+00:04:57,670 --> 00:05:01,140
+It is one lab, two tests,
+and a few runs of each.
+
+86
+00:05:01,200 --> 00:05:04,530
+It compared three separate
+tools, one of them its own,
+
+87
+00:05:04,600 --> 00:05:07,410
+so talk may not be all that changed.
+
+88
+00:05:07,470 --> 00:05:10,570
+Another team found that
+how work is organised
+
+89
+00:05:10,630 --> 00:05:13,590
+often matters more than
+how richly workers talk.
+
+90
+00:05:14,820 --> 00:05:17,160
+So, what should we keep?
+
+91
+00:05:17,220 --> 00:05:21,040
+Not that leads are useless.
+Every swarm here had one.
+
+92
+00:05:21,100 --> 00:05:24,730
+Only this: a find behind a
+closed door helps one desk.
+
+93
+00:05:25,920 --> 00:05:29,340
+When a clever team is stuck,
+don’t just look at the people.
+
+94
+00:05:29,820 --> 00:05:31,160
+Look at the wall.
+
+95
+00:05:31,650 --> 00:05:33,610
+Is there anywhere to pin a note?
