@@ -1,0 +1,760 @@
+1
+00:00:00,800 --> 00:00:04,933
+Here is a small team of AI workers. They all have the same mind.
+
+2
+00:00:05,417 --> 00:00:09,980
+Wire them together like this, and they make an engine run thirteen per cent faster.
+
+3
+00:00:10,533 --> 00:00:13,379
+Wire them like this, and it is thirty-three.
+
+4
+00:00:13,933 --> 00:00:15,524
+And like this: forty-two.
+
+5
+00:00:16,083 --> 00:00:20,948
+The minds did not change. What changed, above all, was who could hear whom.
+
+6
+00:00:21,350 --> 00:00:25,111
+Why should that matter so much? Let us build the answer from nothing.
+
+7
+00:00:28,900 --> 00:00:33,130
+Start with one worker. All it can see is what lies on its desk.
+
+8
+00:00:33,617 --> 00:00:38,667
+For an AI, the desk is called the context. It is a strip of text, and it has an end.
+
+9
+00:00:39,067 --> 00:00:43,769
+The next idea is a matter of chance, given everything already on the strip.
+
+10
+00:00:44,067 --> 00:00:48,781
+So every old attempt leans on the next one, and makes more of the same a little likelier.
+
+11
+00:00:49,267 --> 00:00:56,860
+When the strip is full, the old part is boiled down to a summary. That makes room, but something is always lost.
+
+12
+00:00:58,450 --> 00:01:03,283
+Now picture every possible idea as a place on a map. Height is how good the idea is.
+
+13
+00:01:03,683 --> 00:01:06,272
+Our worker starts here, and climbs.
+
+14
+00:01:06,783 --> 00:01:12,331
+Soon its desk is covered with notes about this hill. So its next idea is one more step on this hill.
+
+15
+00:01:12,733 --> 00:01:15,345
+The highest peak is over there. It may never look.
+
+16
+00:01:15,950 --> 00:01:19,101
+So send five workers, each with a clean desk.
+
+17
+00:01:19,417 --> 00:01:25,096
+They start in different places, and climb different hills. One of them finds the tall one.
+
+18
+00:01:25,600 --> 00:01:30,441
+That is the first reason for a swarm. Not more hands. More places to start.
+
+19
+00:01:30,950 --> 00:01:34,302
+But only one of them knows. How do the others find out?
+
+20
+00:01:37,817 --> 00:01:41,144
+Let us draw that question. Here is a lead, and four workers.
+
+21
+00:01:41,534 --> 00:01:46,470
+Now make a grid. A row for each one who speaks. A column for each one who listens.
+
+22
+00:01:46,767 --> 00:01:50,784
+If worker one can speak to worker two, this square lights up.
+
+23
+00:01:51,384 --> 00:01:54,549
+So every way of running a team is a pattern in this grid.
+
+24
+00:01:54,934 --> 00:02:01,668
+The software that sets the pattern is called the harness. The model is the mind. The harness is everything around it.
+
+25
+00:02:02,267 --> 00:02:06,110
+Letta, a company that builds AI agents, tested three of them.
+
+26
+00:02:07,400 --> 00:02:10,906
+The first is separate rooms. Letta calls it the Metaharness.
+
+27
+00:02:11,300 --> 00:02:15,641
+The lead hands out the work. Each worker reports back, but only to the lead.
+
+28
+00:02:16,033 --> 00:02:18,785
+So only the top row and the first column light up.
+
+29
+00:02:19,183 --> 00:02:23,443
+Now, worker one finds that a road is closed. Follow the news.
+
+30
+00:02:24,100 --> 00:02:28,878
+It goes up. It waits until the lead has read it. Then it comes down, door by door.
+
+31
+00:02:29,083 --> 00:02:32,961
+All that time, worker four is still walking towards the closed road.
+
+32
+00:02:33,267 --> 00:02:36,539
+Letta says that most agent products work this way today.
+
+33
+00:02:37,850 --> 00:02:43,748
+The second is a recipe. The lead writes the whole plan as code. Letta calls this Dynamic Workflows.
+
+34
+00:02:44,133 --> 00:02:50,634
+Line one hands out every task at once. Line two keeps the drafts that pass. Line three merges them.
+
+35
+00:02:51,033 --> 00:02:55,373
+Then the code runs. Workers appear, do one step, and are gone.
+
+36
+00:02:55,817 --> 00:02:59,560
+While a step is running, the grid is dark. Nobody can call out.
+
+37
+00:02:59,850 --> 00:03:03,345
+News moves between the steps, and only where the code sends it.
+
+38
+00:03:04,833 --> 00:03:08,049
+The third is a noticeboard. Letta calls it the Message Board.
+
+39
+00:03:08,333 --> 00:03:13,907
+It is a chat room built for machines, with channels, threads, and private messages.
+
+40
+00:03:14,300 --> 00:03:18,422
+Anyone can write. Anyone can read. So the whole grid lights up.
+
+41
+00:03:18,716 --> 00:03:21,967
+There is still a lead. But news no longer needs permission.
+
+42
+00:03:24,066 --> 00:03:28,640
+The same closed road goes up on the wall once, and everyone can turn.
+
+43
+00:03:30,550 --> 00:03:36,476
+Now run all three at once. In each one, worker one makes the same find, at the same moment.
+
+44
+00:03:36,717 --> 00:03:41,442
+Count how many know. At the board, the line jumps as soon as the others look up.
+
+45
+00:03:41,683 --> 00:03:44,585
+In the rooms, it climbs one door at a time.
+
+46
+00:03:44,883 --> 00:03:50,304
+With the recipe, nothing happens until the step ends. Then it jumps, if the code says so.
+
+47
+00:03:50,700 --> 00:03:57,164
+The shaded part is time spent not knowing. All through it, someone may be doing work that is already useless.
+
+48
+00:03:57,550 --> 00:04:01,144
+Much of this film is about what that shaded part costs.
+
+49
+00:04:04,833 --> 00:04:08,925
+Now, the recipe looks strong. But it asks for one thing.
+
+50
+00:04:09,216 --> 00:04:12,281
+You must be able to write down every step before you start.
+
+51
+00:04:12,766 --> 00:04:16,818
+When can you do that? It turns on one small word: depends.
+
+52
+00:04:18,516 --> 00:04:21,081
+The next step depends on the one before.
+
+53
+00:04:21,416 --> 00:04:23,448
+That can mean two different things.
+
+54
+00:04:23,783 --> 00:04:25,861
+And only one of them breaks a recipe.
+
+55
+00:04:27,149 --> 00:04:28,760
+Think of a step as a machine.
+
+56
+00:04:29,099 --> 00:04:33,151
+Something goes in, one job is done, and something comes out.
+
+57
+00:04:34,349 --> 00:04:35,932
+Say you are looking for a flat.
+
+58
+00:04:36,266 --> 00:04:41,374
+Here is every machine you need: collect, read, drop, score, and rank.
+
+59
+00:04:41,866 --> 00:04:44,799
+Notice that they are all on the table before we start.
+
+60
+00:04:45,532 --> 00:04:49,294
+Now, run it. Thirty flats come out of the first machine.
+
+61
+00:04:49,632 --> 00:04:52,718
+Each one is read. The expensive ones drop out.
+
+62
+00:04:53,182 --> 00:04:56,990
+The rest get a score, and the best five rise to the top.
+
+63
+00:04:58,582 --> 00:05:02,733
+Every machine had to wait for the one before it. That is a dependency.
+
+64
+00:05:03,432 --> 00:05:06,915
+But run it again, with different flats. And again.
+
+65
+00:05:07,099 --> 00:05:09,460
+The dots change. The machines do not.
+
+66
+00:05:09,799 --> 00:05:13,279
+In symbols: a new result is a job, done to the old result.
+
+67
+00:05:13,616 --> 00:05:17,596
+And the job was fixed before we began. That is why you can write a recipe.
+
+68
+00:05:19,083 --> 00:05:22,308
+Now, a leak. Step one: look under the sink.
+
+69
+00:05:22,650 --> 00:05:23,936
+What is step two?
+
+70
+00:05:24,633 --> 00:05:26,502
+If it is wet, you check the pipe.
+
+71
+00:05:27,400 --> 00:05:29,559
+If it is dry, you check the wall.
+
+72
+00:05:30,450 --> 00:05:33,678
+And if next door is wet too, you call the landlord.
+
+73
+00:05:34,366 --> 00:05:38,464
+The result did not just feed the next machine. It chose the machine.
+
+74
+00:05:38,950 --> 00:05:42,247
+In symbols: now the job itself depends on the result.
+
+75
+00:05:44,133 --> 00:05:46,452
+Could you write out every path in advance?
+
+76
+00:05:46,800 --> 00:05:51,665
+With three possible results each time, that is three, then nine, then twenty-seven,
+
+77
+00:05:51,916 --> 00:05:55,129
+then eighty-one, then two hundred and forty-three.
+
+78
+00:05:55,916 --> 00:05:58,571
+And in the end, you only walk one of them.
+
+79
+00:06:00,366 --> 00:06:04,882
+So who should walk it? If there is a single trail, one good worker is enough.
+
+80
+00:06:05,766 --> 00:06:09,485
+But send in several at once, and something new happens.
+
+81
+00:06:09,833 --> 00:06:12,190
+One of them finds that this whole branch is dead.
+
+82
+00:06:12,533 --> 00:06:16,225
+If nobody hears about it, the others waste their time in there.
+
+83
+00:06:17,516 --> 00:06:21,281
+Pin it on a noticeboard, and the branch goes dark for everyone.
+
+84
+00:06:25,066 --> 00:06:28,880
+Now for the tests. The first job: make an engine run faster.
+
+85
+00:06:29,283 --> 00:06:34,925
+The engine is the software that an AI runs on. It turns a question into words, one after another.
+
+86
+00:06:35,433 --> 00:06:42,341
+Each swarm had six hours, and eight powerful chips. It could rewrite the engine, but not the model inside.
+
+87
+00:06:43,349 --> 00:06:48,757
+To score it, play the same hundred and seventy requests, before and after.
+
+88
+00:06:49,049 --> 00:06:52,643
+Fifty per cent faster means three words in the time of two.
+
+89
+00:06:54,333 --> 00:06:56,671
+Here is Claude Opus, in every seat.
+
+90
+00:06:56,966 --> 00:06:59,017
+Separate rooms: about thirteen per cent.
+
+91
+00:06:59,366 --> 00:07:01,340
+The recipe: about thirty-three.
+
+92
+00:07:01,683 --> 00:07:06,257
+The noticeboard: forty-two. More than three times the gain, from the same mind.
+
+93
+00:07:06,600 --> 00:07:10,244
+Now add GPT Astra. And Gemini.
+
+94
+00:07:10,533 --> 00:07:15,951
+Every line climbs the same way. The rooms come last, and the board comes first.
+
+95
+00:07:16,350 --> 00:07:20,558
+And look at these two points. Gemini at the board beat Claude in separate rooms.
+
+96
+00:07:20,950 --> 00:07:24,108
+On this job, the wiring could matter more than the mind.
+
+97
+00:07:27,799 --> 00:07:33,314
+Why? One clue is in the messages they sent. Here are the six hours, drawn as a line.
+
+98
+00:07:33,699 --> 00:07:39,307
+At the board, one worker pitched an idea. The reply said: that piece of code never even runs.
+
+99
+00:07:39,699 --> 00:07:44,195
+How long did the reply take? Zoom in. And further. Thirty-seven seconds.
+
+100
+00:07:44,782 --> 00:07:50,035
+Another idea got its answer in nine. Already done, in a different way.
+
+101
+00:07:51,032 --> 00:07:57,104
+Then a worker saw a fault that was not its job, and posted it. A second worker wrote the repair.
+
+102
+00:07:57,399 --> 00:08:02,798
+A third checked it, caught a hidden bug, and sent the fix thirty-six seconds later.
+
+103
+00:08:03,082 --> 00:08:06,413
+All of that came before the mistake could waste time on the chips.
+
+104
+00:08:07,899 --> 00:08:11,568
+In separate rooms, every one of those notes would have to pass through the lead.
+
+105
+00:08:12,366 --> 00:08:17,336
+Suppose each report takes one minute to read, and each worker sends one every eight minutes.
+
+106
+00:08:17,732 --> 00:08:21,784
+With four workers, the lead is busy half the time. No trouble.
+
+107
+00:08:22,449 --> 00:08:28,048
+With twelve, reports come in faster than anyone can read them. The pile grows by thirty an hour.
+
+108
+00:08:28,582 --> 00:08:32,512
+After one hour, your news waits thirty minutes before it is even opened.
+
+109
+00:08:33,499 --> 00:08:39,617
+And real reports come in clumps. So the wait starts to climb early, and then it becomes a wall.
+
+110
+00:08:40,116 --> 00:08:44,523
+These are our sums, not Letta’s. But any lead can only read so fast.
+
+111
+00:08:46,016 --> 00:08:50,881
+Does late news really cost that much? Let us build the smallest model we can.
+
+112
+00:08:51,266 --> 00:08:56,391
+Four workers, and thirty-six rounds of ten minutes each. That is six hours.
+
+113
+00:08:56,683 --> 00:09:03,245
+In each round, a worker has a two per cent chance of a find. Every find it already knows adds two per cent more.
+
+114
+00:09:04,133 --> 00:09:10,433
+If nobody shares, each one climbs alone. It is compound interest, at two per cent a round.
+
+115
+00:09:10,949 --> 00:09:14,153
+Add up all four, and you get about four finds.
+
+116
+00:09:14,749 --> 00:09:21,279
+Now share each find at once. It lifts all four workers. So the interest is not two per cent. It is eight.
+
+117
+00:09:21,566 --> 00:09:26,256
+The same workers, and the same six hours. About fifteen finds.
+
+118
+00:09:26,749 --> 00:09:34,821
+Look at the two formulas. In the first, the crowd only multiplies. In the second, the crowd is inside the power.
+
+119
+00:09:35,316 --> 00:09:39,227
+That is the price of silence. It takes the crowd out of the power.
+
+120
+00:09:40,316 --> 00:09:45,691
+This is only a toy. If finds never help each other, sharing gains nothing at all.
+
+121
+00:09:46,283 --> 00:09:50,155
+But Letta did see its noticeboard pull ahead as the hours went by.
+
+122
+00:09:53,949 --> 00:09:58,526
+The second test was about memory. An AI forgets each job when it ends.
+
+123
+00:09:59,299 --> 00:10:03,818
+So each swarm got one hour, and eight hundred records of past work.
+
+124
+00:10:04,216 --> 00:10:10,532
+The old answers are no use, because the next job will be different. What lasts is the rule behind them.
+
+125
+00:10:11,016 --> 00:10:16,716
+Write the rule in a notebook. Then a newcomer reads it, and tries jobs it has never seen.
+
+126
+00:10:17,616 --> 00:10:22,410
+Fifteen jobs, three times each. So there are forty-five chances to pass.
+
+127
+00:10:23,799 --> 00:10:31,466
+With Claude, the rooms passed nineteen. The recipe, twenty-seven. The board, twenty-eight. Nearly a tie.
+
+128
+00:10:31,866 --> 00:10:36,351
+With Gemini, the recipe won. Thirty, against twenty-six.
+
+129
+00:10:36,749 --> 00:10:41,358
+But with GPT Astra, the recipe fell to fourteen. Why?
+
+130
+00:10:42,249 --> 00:10:47,214
+The lead has to write code that shares out all the records. Astra’s code left some of them out.
+
+131
+00:10:47,599 --> 00:10:52,197
+And in a recipe, the workers cannot see each other. So who would notice?
+
+132
+00:10:53,282 --> 00:10:59,088
+Put the scores on a line. The board stays close together. The recipe is brilliant, or broken.
+
+133
+00:11:00,082 --> 00:11:05,409
+Two jobs and three minds make six contests. The separate rooms came last in all six.
+
+134
+00:11:08,999 --> 00:11:13,922
+So, put up a board, and go home? Not so fast. Go back to the grid.
+
+135
+00:11:14,316 --> 00:11:19,678
+Every lit square is someone hearing something. It is also something that somebody has to read.
+
+136
+00:11:20,166 --> 00:11:28,502
+With four workers, one round of notes makes twelve readings. With eight, fifty-six. With sixteen, two hundred and forty.
+
+137
+00:11:28,999 --> 00:11:32,296
+Double the crowd, and the reading grows about four times.
+
+138
+00:11:32,782 --> 00:11:37,104
+Each reading costs money. And each one fills a little more of somebody’s desk.
+
+139
+00:11:37,599 --> 00:11:42,162
+On long jobs, Letta says, the board can cost significantly more.
+
+140
+00:11:43,649 --> 00:11:47,254
+Here is the bill for the engine test, measured off Letta’s own chart.
+
+141
+00:11:47,649 --> 00:11:53,059
+To the right costs more. Higher up runs faster. So the best place is the top left corner.
+
+142
+00:11:53,849 --> 00:11:57,692
+Claude in separate rooms: nearly twelve hundred dollars, for thirteen per cent.
+
+143
+00:11:58,082 --> 00:12:03,864
+With a recipe: about six hundred and seventy, for thirty-three. Cheaper, and faster.
+
+144
+00:12:04,249 --> 00:12:08,243
+At the noticeboard: about thirteen hundred dollars, for forty-two.
+
+145
+00:12:08,632 --> 00:12:14,124
+Now stretch a string along the best points. On the string, more speed always costs more money.
+
+146
+00:12:14,616 --> 00:12:18,602
+With the recipe, each point of speed cost about twenty dollars.
+
+147
+00:12:18,999 --> 00:12:24,831
+The extra points at the board cost about seventy each. The first ones are cheap. The last ones are dear.
+
+148
+00:12:25,816 --> 00:12:30,858
+But in the memory test, with Gemini, the board cost half as much as the recipe.
+
+149
+00:12:31,349 --> 00:12:33,298
+So never assume. Measure.
+
+150
+00:12:34,882 --> 00:12:38,330
+Who gains the most from a swarm? You might guess the small ones.
+
+151
+00:12:38,715 --> 00:12:44,810
+A small AI, working alone, made the engine about seven per cent faster. As a swarm, eleven.
+
+152
+00:12:45,199 --> 00:12:47,718
+A leading one went from fourteen to thirty-four.
+
+153
+00:12:48,115 --> 00:12:52,205
+So the swarm did not close the gap. It made it three times wider.
+
+154
+00:12:52,699 --> 00:12:56,576
+Letta’s reading is that sharing work is hard, and the strong do it better.
+
+155
+00:13:00,165 --> 00:13:02,130
+Now, how sure should we be?
+
+156
+00:13:02,415 --> 00:13:05,610
+This is one lab, two jobs, and only a few runs of each.
+
+157
+00:13:05,998 --> 00:13:11,640
+Letta made one of the three tools, and one of the two tests. And the tools differ in more than the wiring.
+
+158
+00:13:12,632 --> 00:13:20,225
+Another team, at Cambridge and Google, gave one good agent the same care, and a similar budget, as a whole team.
+
+159
+00:13:20,615 --> 00:13:27,921
+On the newest AIs they tried, the single agent kept up, or won. Though most of those jobs took minutes, not hours.
+
+160
+00:13:28,415 --> 00:13:34,209
+So always begin with one good worker. When that is not enough, ask two questions.
+
+161
+00:13:34,999 --> 00:13:39,853
+So, two questions. Can I name every step now? Then write a recipe.
+
+162
+00:13:40,366 --> 00:13:46,833
+If not, are several people searching, with finds that change each other's plans? Then put up a noticeboard.
+
+163
+00:13:47,349 --> 00:13:49,337
+Otherwise, one good worker.
+
+164
+00:13:51,349 --> 00:13:56,225
+Try it. Twelve chapters to translate, and then one person makes the wording match.
+
+165
+00:13:56,566 --> 00:13:58,308
+Pause here, if you like.
+
+166
+00:14:01,799 --> 00:14:07,582
+You can name both steps, so it is a recipe. Twelve at once, and then one, who waits.
+
+167
+00:14:09,682 --> 00:14:14,906
+Needing a result is fine. It is when the result writes the next step that you need something else.
+
+168
+00:14:18,098 --> 00:14:23,467
+And here is a job for a noticeboard. A website has become slow, and nobody knows why.
+
+169
+00:14:24,281 --> 00:14:29,157
+Say there are two hundred and fifty-six possible causes. One square for each.
+
+170
+00:14:29,548 --> 00:14:35,039
+Four workers look in four different places. Each one learns something that rules out three quarters.
+
+171
+00:14:35,431 --> 00:14:39,390
+On its own, each one still has sixty-four squares to search.
+
+172
+00:14:39,881 --> 00:14:42,969
+Now pin all four notes to the wall, one on top of the other.
+
+173
+00:14:43,265 --> 00:14:47,485
+Sixty-four are left. Then sixteen. Then four. Then one.
+
+174
+00:14:48,181 --> 00:14:52,176
+Nobody knew the answer. But between them, they already had it.
+
+175
+00:14:53,765 --> 00:14:56,656
+If you build a board, make every note earn its place.
+
+176
+00:14:56,948 --> 00:15:00,477
+Say what you tried, what happened, and who needs to know.
+
+177
+00:15:00,965 --> 00:15:03,995
+Post the dead ends too. A closed road is news.
+
+178
+00:15:04,482 --> 00:15:06,658
+And set a spending limit before you start.
+
+179
+00:15:08,148 --> 00:15:10,055
+Letta leaves three questions open.
+
+180
+00:15:10,348 --> 00:15:16,196
+How should a board be laid out, when the crowd is large? Perhaps not everyone needs to hear everything.
+
+181
+00:15:17,181 --> 00:15:20,560
+Which mind, and which wiring, for which job?
+
+182
+00:15:21,448 --> 00:15:25,094
+And can small, open AIs be trained to work in a swarm?
+
+183
+00:15:26,681 --> 00:15:28,330
+So here is the whole idea.
+
+184
+00:15:29,114 --> 00:15:32,618
+One desk fills up. More desks give you more places to start.
+
+185
+00:15:33,414 --> 00:15:36,723
+The harness decides who hears what, and when.
+
+186
+00:15:37,114 --> 00:15:40,136
+If you can name every step now, write a recipe.
+
+187
+00:15:40,531 --> 00:15:46,224
+If each find changes the plan, let people hear each other. Early news goes inside the power.
+
+188
+00:15:46,714 --> 00:15:50,371
+But every lit square has a price. So light the ones you need.
+
+189
+00:15:50,864 --> 00:15:54,313
+When a clever team is stuck, do not only look at the people.
+
+190
+00:15:54,598 --> 00:15:56,119
+Look at who can hear whom.
+

@@ -7,7 +7,8 @@ from manim import *
 
 HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.environ.get('WORK', '.')
 SCRIPT = json.load(open(f'{HERE}/script.json'))
-FIXED, CHOSEN, SHARED, RESULT, DEAD = BLUE_C, RED_C, TEAL_C, YELLOW_C, GREY_D       # one colour for each idea, all the way through
+if 'SCRIPT' in os.environ: SCRIPT.update(json.load(open(os.environ['SCRIPT'])))          # a longer film brings its own lines, and may borrow these acts
+FIXED, CHOSEN, SHARED, RESULT, DEAD = BLUE_C, RED_C, ManimColor(os.environ.get('SHARED', '#5CD0B3')), YELLOW_C, GREY_D       # one colour for each idea, all the way through
 config.background_color = '#000000'
 Tex.set_default(font_size=44)
 
