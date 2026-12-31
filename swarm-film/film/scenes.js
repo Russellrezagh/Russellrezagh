@@ -147,13 +147,12 @@ scene('notebook', { rest: { 2: .2 } }, (t, b, e) => {
 
 scene('twist', { rest: { 1: .3, 3: .4 } }, (t, b, e) => {
   stock('cream'); put(Fig('Fig. 12   jobs passed, out of 45'), 280, 52, { at: .4, mute: 1 });
-  const grid = (cx, y, n, bg, at, dur, key) => { put(Paper('gd' + key, 452, 266, 'kraft', 6), cx, y, { at: at - .35, boil: 0 }); if (t < at - .3) return; const done = clamp((t - at) / dur) * n; for (let i = 0; i < 45; i++) { const x = cx - 192 + (i % 9) * 48, yy = y - 96 + Math.floor(i / 9) * 48; if (i < done) put(Paper('cell' + i % 4 + bg, 41, 41, bg, 5), x, yy, { boil: 0 }); else { g.strokeStyle = 'rgba(25,22,23,.42)'; g.lineWidth = 2; g.strokeRect(x - 17, yy - 17, 34, 34); } } cue('shuffle', at, .5); put(Num(String(n), 120, bg), cx + 170, y + 128, { at: at + dur, r: 4, sound: 'thud' }); };
   const m = i => ({ recipe: L.memory.recipe[i], board: L.memory.board[i] }); words(['a', 'twist'], 800, 190, b[0] + .9, .25, { until: b[2] - .15 });
   put(Clipping('with Gemini', 76), 270, 140, { at: b[0] + 1.6, r: -2 }); put(Clipping('the recipe', 52, { bg: RECIPE }), 640, 138, { at: b[0] + 2.2, r: 2 }); put(Clipping('the board', 52, { bg: BOARD }), 890, 142, { at: b[0] + 2.4, r: -2 });
-  grid(280, 340, m(2).recipe, RECIPE, b[1] + .1, 1.0, 'a'); grid(800, 340, m(2).board, BOARD, b[1] + 2.2, .8, 'b');
+  Passes(280, 340, m(2).recipe, RECIPE, b[1] + .1, 1.0, 'a'); Passes(800, 340, m(2).board, BOARD, b[1] + 2.2, .8, 'b');
   if (t > b[2] - .15) { put(Cutout('books', .4), 150, 720, { at: b[2] + .1, sound: 'thud', boil: 0 }); put(Paper('rc', 280, 170, RECIPE, 8), 450, 640, { at: b[2] + .3, r: -2 }); put(Hand('Recipe', 86), 450, 620, { at: b[2] + .4, mute: 1 }); [[800, 572], [965, 655], [800, 738]].forEach(([x, y], i) => { Worker(x, y, .17, { at: b[2] + .5 + i * .1, busy: 1 }); arrow('dl' + i, [[602, 625 + i * 16], [x - 78, y + 4]], b[2] + .8 + i * .12, .2, 6); ride(Slip('white', 76, 54, i), [[230, 680], [450, 660], [x, y]], b[2] + 1.1 + i * .2, .6, { gone: 1 }); });
     for (let i = 0; i < 4; i++) put(Slip('green', 108, 76, i), 330 + i * 96, 805 + (i % 2) * 14, { at: b[2] + 1.9 + i * .12, r: (i - 1.5) * 9 }); inkAt('lft', ring(476, 812, 236, 74), 9, b[2] + 2.6, .4, PINK); put(Clipping('left out', 62), 905, 838, { at: b[2] + 2.9, r: 3, sound: 'thud' }); }
-  if (t > b[2]) put(Clipping('with GPT Astra', 76), 310, 950, { at: b[2] + .7, r: 2 }); grid(280, 1155, m(1).recipe, RECIPE, b[3] + .1, .7, 'c'); grid(800, 1155, m(1).board, BOARD, b[3] + 1.7, .8, 'd');
+  if (t > b[2]) put(Clipping('with GPT Astra', 76), 310, 950, { at: b[2] + .7, r: 2 }); Passes(280, 1155, m(1).recipe, RECIPE, b[3] + .1, .7, 'c'); Passes(800, 1155, m(1).board, BOARD, b[3] + 1.7, .8, 'd');
   put(StampMark('ONE SLIP', 66), 640, 1398, { at: b[4] + 1.6, r: -4, sound: 'stamp' });
 }),
 

@@ -1,6 +1,6 @@
 {
  "source": "https://www.letta.com/blog/studying-swarm-architectures/",
- "read": "The page refuses automated readers, so these came from a search engine’s excerpts of it. Each number was found twice, by different searches or in a separate transcription.",
+ "read": "The page refuses automated readers. Six screenshots of it were read directly (the three designs, the harness table, and the engine cost chart). The rest came from a search engine’s excerpts of it, each number found twice, by different searches or in a separate transcription.",
  "models": [
   "Claude Opus 5.5",
   "GPT-6.3 Astra",
@@ -23,7 +23,7 @@
    19.9,
    4.8
   ],
-  "note": "The article’s prose gives Astra + recipe as 33.6, its chart 35.0. Only the average uses the 35.0."
+  "note": "The article’s prose gives Astra + recipe as 33.6, its chart 35.0. The all-nine-runs scene and the average use the chart; the one-agent-against-a-swarm scenes use the prose, and the full lesson says so on screen."
  },
  "memory": {
   "unit": "FrontierMemory passes out of 45",
@@ -66,5 +66,54 @@
   "never_runs": 37,
   "already_done": 9,
   "second_fix": 36
- }
+ },
+ "cost": {
+  "unit": "US dollars for one engine run",
+  "read": "measured off the points of Letta’s own ‘Cost vs. score’ chart, to about ten dollars. The heights of the same points match all nine engine scores above.",
+  "board": [
+   1327,
+   1141,
+   867
+  ],
+  "recipe": [
+   667,
+   648,
+   516
+  ],
+  "rooms": [
+   1156,
+   650,
+   497
+  ],
+  "frontier": [
+   [
+    "rooms",
+    2
+   ],
+   [
+    "recipe",
+    2
+   ],
+   [
+    "recipe",
+    1
+   ],
+   [
+    "board",
+    1
+   ],
+   [
+    "board",
+    0
+   ]
+  ]
+ },
+ "memory_cost": {
+  "unit": "US dollars, Gemini 4 Neon",
+  "board": 32,
+  "recipe": 65
+ },
+ "requests": 170,
+ "records": 800,
+ "engine_hours": 6
 }

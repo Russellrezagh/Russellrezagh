@@ -8,7 +8,7 @@ const SAY = EV.script, SEC = EV.voice, FRAME = 1 / FPS, onTwos = t => Math.round
 // A scene takes its beats from the narrator: b[i] is when line i starts, e[i] when it ends. rest[i] is a pause for the picture after line i.
 function scene(name, o, draw) {
   let t = o.lead ?? .4; const L = SAY[name] || [], b = [], e = [], cap = L.map((x, i) => { const at = t, d = SEC[x], gap = .34 + ((o.rest || {})[i] || 0); b.push(onTwos(at)); e.push(at + d); t += d + gap; return [at, d + (gap < .6 ? gap - .06 : .35), x]; });
-  const dur = Math.ceil((o.dur || t + (o.tail ?? .4)) * FPS) / FPS; return { name, dur, cap, b, e, draw: t => draw(t, b, e) };
+  const dur = Math.ceil((o.dur || t + (o.tail ?? .4)) * FPS) / FPS; return { name, dur, cap, b, e, draw: t => draw(t, b, e), fig: (String(draw).match(/Fig\. (\d+)/) || [])[1], again: (words, more = {}) => scene(words, { ...o, ...more }, draw) };
 }
 
 // MOVEMENT --------------------------------------------------------------------------------------------------------------
@@ -52,4 +52,10 @@ function plan(at, o = {}) {
   put(Paper('plan', 1030, 1270, ROOMS, 10), 540, 725, at == null ? {} : { at, how: 'up', boil: 0 });
   for (const i of [1, 2, 3, 4, 5, 6]) { const [x, y] = ROOM[i], a = at == null ? {} : { at: at + .35 + i * .07 }; put(Paper('room' + i, 308, 338, 'white', 5), x, y, { boil: 0, ...a }); put(Paper('door' + i, 108, 22, 'kraft', 4), x, DOOR[i][1], { boil: 0, mute: 1, ...a }); if (!o.gone || NOW < o.gone(i)) Worker(x - 6, y + 28, .3, { tag: i, busy: 1, mute: i % 2, ...(at == null ? {} : { at: at + .6 + i * .09 }), ...(o.gone ? { until: o.gone(i) } : {}) }); }
   if (!o.gone || NOW < o.gone(0)) Worker(HUB[0], HUB[1] + 16, .36, { lead: true, ...(at == null ? {} : { at: at + 1.3 }) });
+}
+// FORTY-FIVE JOBS: n of them passed. One small square of the route's paper for every pass.
+function Passes(cx, y, n, bg, at, dur, key) {
+  put(Paper('gd' + key, 452, 266, 'kraft', 6), cx, y, { at: at - .35, boil: 0 }); if (NOW < at - .3) return; const done = clamp((NOW - at) / dur) * n;
+  for (let i = 0; i < 45; i++) { const x = cx - 192 + (i % 9) * 48, yy = y - 96 + Math.floor(i / 9) * 48; if (i < done) put(Paper('cell' + i % 4 + bg, 41, 41, bg, 5), x, yy, { boil: 0 }); else { g.strokeStyle = 'rgba(25,22,23,.42)'; g.lineWidth = 2; g.strokeRect(x - 17, yy - 17, 34, 34); } }
+  cue('shuffle', at, .5); put(Num(String(n), 120, bg), cx + 170, y + 128, { at: at + dur, r: 4, sound: 'thud' });
 }

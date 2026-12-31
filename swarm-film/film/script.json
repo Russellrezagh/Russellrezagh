@@ -129,5 +129,186 @@
   "When a clever team is stuck,\ndon’t just look at the people.",
   "Look at the wall.",
   "Is there anywhere to pin a note?"
+ ],
+ "wider": [
+  "Why not just buy a bigger desk?",
+  "When a desk is full, the old notes\nare boiled down to a summary.",
+  "That saves room, but a summary\nalways leaves something out.",
+  "So one desk makes a longer story.\nA swarm makes a wider table.",
+  "And each new desk starts clean,\nwithout yesterday’s mistakes."
+ ],
+ "harness": [
+  "One word before we go on: harness.",
+  "The model is the mind.\nIt reads, thinks and writes.",
+  "The harness is all the rest:\nthe desk, the tools, the rules,",
+  "and, in a swarm, the telephone wires.",
+  "Most of us shop for a better mind.\nThis study changed the harness."
+ ],
+ "report": [
+  "Letta’s own drawing looks like this.",
+  "The lead cuts the work into pieces,\nand sends each piece down.",
+  "Each worker fills its own folder,\nat its own pace.",
+  "Then one report goes back up,\nand the lead joins them together.",
+  "It is neat. Letta says most agent\nproducts work this way today."
+ ],
+ "code": [
+  "Here is one, from Letta’s page.\nThree lines.",
+  "Line one hands out\nevery task at once.",
+  "Each worker turns\na task into a draft.",
+  "Line two keeps only the drafts\nthat pass. Line three merges them.",
+  "And a worker can write a recipe\nof its own, with its own helpers.",
+  "A recipe can also loop, or try again,\nor choose between two paths.",
+  "So a few lines of code\ncan run a whole crowd."
+ ],
+ "chatroom": [
+  "In practice, it is a chat room\nbuilt for machines.",
+  "It has channels, threads,\nand private messages.",
+  "Write when you have news.\nRead when you need some.",
+  "A worker waiting for a reply\nspends nothing at all.",
+  "And nobody stops for a meeting."
+ ],
+ "beside": [
+  "Put the three side by side.",
+  "The workers: shut away, temporary,\nor here to stay.",
+  "Who can freely talk to a teammate?\nOnly those at the board.",
+  "And where does a find live? In a report,\nin the code, or on the wall."
+ ],
+ "closed": [
+  "Now a puzzle, before the results.",
+  "Worker one finds that\na road is closed.",
+  "When does worker two hear of it?",
+  "In separate rooms: after a report,\nand after the lead passes it on.",
+  "With a recipe: at the next step,\nif the recipe says so.",
+  "At the board: the next time it looks up.",
+  "Remember this. It explains\nmuch of what follows."
+ ],
+ "fair": [
+  "How do you test a way of talking?",
+  "Pick jobs that are long enough\nfor talking to matter.",
+  "Give every seat the same mind,\nthe lead and all the workers.",
+  "Then try each design\nwith three different minds:",
+  "Claude Opus, GPT Astra and Gemini.",
+  "Two jobs, three minds, three designs:\neighteen boxes to fill."
+ ],
+ "ruler": [
+  "How do you score an engine?",
+  "Play the same hundred and seventy\nrequests, before and after.",
+  "The words must come out identical,\nand the wait must not get worse.",
+  "Then count the extra speed.",
+  "Fifty per cent more means three\nwords in the time of two."
+ ],
+ "minds": [
+  "Was that only Claude? No.",
+  "With GPT Astra: twenty,\nthirty-five, forty-two.",
+  "With Gemini: five, twenty, twenty-one.",
+  "Each time, the rooms came last\nand the board came first.",
+  "Now look across. Gemini at the board\nbeat Claude in separate rooms.",
+  "On this job, the seating plan could\nmatter more than the mind."
+ ],
+ "codesign": [
+  "One more story, the best of them.",
+  "A worker saw wasted effort\nin a teammate’s part.",
+  "The teammate fixed it, and added\na switch that both could use.",
+  "Now the first could cut\neven more waste.",
+  "Three minutes later, a warning:\nmind the timing.",
+  "It reads like a conversation,\nbecause it was one."
+ ],
+ "halfway": [
+  "In a recipe, a worker cannot\ncall out halfway through.",
+  "A failed idea goes back\nto the lead, between steps.",
+  "Until then, the others cannot know."
+ ],
+ "rules": [
+  "Why a notebook? An AI forgets\neach job when it ends.",
+  "There were eight hundred records,\neach ending with what the user said.",
+  "The answers are no use. The next\njob will have different answers.",
+  "What lasts is the rule behind them:\nwhat this person always wants.",
+  "Then fifteen new jobs, three times over:\nforty-five chances to pass."
+ ],
+ "claude": [
+  "First, with Claude. Separate rooms:\nnineteen passes out of forty-five.",
+  "The recipe: twenty-seven.\nThe board: twenty-eight.",
+  "Nearly a tie. Our guess: a pile\nof records splits cleanly,",
+  "so there is less to shout about."
+ ],
+ "spread": [
+  "Now look at the spread.",
+  "The board, with three minds:\ntwenty-five, twenty-six, twenty-eight.",
+  "The recipe: fourteen,\ntwenty-seven, thirty.",
+  "One is steady. The other\nis brilliant, or broken.",
+  "A recipe has a single author,\nso it has a single point of failure.",
+  "A board has no single author\nto trip over."
+ ],
+ "bill": [
+  "Now, the bill. This is Letta’s own\nchart, for the engine test.",
+  "To the right costs more.\nHigher up runs faster.",
+  "So the best seat is\nthe top left corner.",
+  "Claude in separate rooms: nearly twelve\nhundred dollars, for thirteen per cent.",
+  "Claude with a recipe: about six hundred\nand seventy, for thirty-three.",
+  "Claude at the board: about\nthirteen hundred, for forty-two.",
+  "So the quiet rooms were not cheap.\nThey were only quiet."
+ ],
+ "string": [
+  "Tie a string along the best of them.",
+  "On the string, you cannot gain\nspeed without paying more.",
+  "Below it, someone else\ndid better for less.",
+  "Now count, for Claude. The recipe’s gain\ncost twenty dollars a point.",
+  "The board’s extra points\ncost about seventy each.",
+  "Worth it? That depends\nwhat a point is worth to you."
+ ],
+ "turned": [
+  "In the memory test, it was\nthe other way round.",
+  "Gemini at the board: twenty-six\npasses, for thirty-two dollars.",
+  "With a recipe: thirty passes,\nfor sixty-five.",
+  "Twice the price, for four more.",
+  "So never assume. Measure."
+ ],
+ "gap": [
+  "Look at those bars once more.",
+  "A whole swarm of the small AI\nfell short of one strong AI.",
+  "And the gap did not close.\nIt more than tripled.",
+  "Letta’s reading: sharing work is hard,\nand the strong do it better."
+ ],
+ "alone": [
+  "And a warning from elsewhere.",
+  "Researchers at Cambridge and Google\ncompared teams with one good agent.",
+  "They gave both the same care,\nand similar budgets.",
+  "On the newest AIs they tried,\none good agent kept up, or won.",
+  "Most of those jobs took minutes,\nnot six hours. Still, start there."
+ ],
+ "choose": [
+  "So how might you use all this?",
+  "First, try one good worker.\nIt may be enough.",
+  "If the job splits cleanly, and you\ncan write the steps, use a recipe.",
+  "If each find changes the plan,\nput up a board.",
+  "And set a spending limit\nbefore you start."
+ ],
+ "goodnote": [
+  "If you build a board,\nmake every note earn its place.",
+  "Say what you tried, what happened,\nand who needs to know.",
+  "Post the dead ends too.\nA closed road is news.",
+  "And let people look\noutside their own job."
+ ],
+ "open": [
+  "Letta leaves three doors open.",
+  "How should a board be laid out,\nas the crowd grows?",
+  "Which mind, and which design,\nfor which job?",
+  "And can small, open AIs be trained\nto work in a swarm?"
+ ],
+ "recap": [
+  "Here is the whole lesson,\non five notes.",
+  "One. A swarm gives you more desks.",
+  "Two. The harness decides\nwho hears what, and when.",
+  "Three. Early news helps\nthe work that comes after it.",
+  "Four. A recipe keeps the bill in view,\nbut it has a single author.",
+  "Five. Talk costs money. Spend it\nwhere finds change the plan."
+ ],
+ "ending_long": [
+  "What should we not conclude?",
+  "That leads are useless.\nEvery swarm here had one.",
+  "Keep just this: a find behind\na closed door helps one desk.",
+  "When a clever team is stuck,\ndon’t just look at the people.",
+  "Look at the wall.",
+  "Is there anywhere to pin a note?"
  ]
 }

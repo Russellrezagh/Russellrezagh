@@ -1,10 +1,13 @@
 {
  "scripts": [
   "world.js",
-  "scenes.js"
+  "scenes.js",
+  "long.js"
  ],
  "cuts": {
-  "default": "SWARM"
+  "default": "SWARM",
+  "short": "SWARM",
+  "long": "numbered(LONG)"
  },
  "stocks": [
   "grey",
@@ -16,6 +19,7 @@
   "typewriter",
   "typewriter_green",
   "hat",
+  "telephone",
   "frame",
   "coins",
   "stopwatch",
